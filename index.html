@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissora — Try the pilot</title>
+<meta name="description" content="Run your whole shop from one phone. Try the Lissora pilot for Android and tell us what you think.">
+<meta name="theme-color" content="#F5F7F5">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/lissora-icon.png">
+<style>
+  :root {
+    --bg: #F5F7F5; --card: #FFFFFF; --ink: #0A2E22; --mute: #5E6F64;
+    --brand: #0B6B45; --fresh: #2FBF71; --soft: #E8F5EE; --field: #F1F4F2;
+    --radius: 28px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+  /* nav */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  nav img { height: 38px; width: auto; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: opacity .2s, transform .2s; }
+  .pill:hover { opacity: .88; } .pill:active { transform: scale(.98); }
+  .pill.solid { background: var(--brand); color: #fff; }
+  .pill.soft { background: var(--soft); color: var(--brand); }
+  .pill.small { height: 42px; padding: 0 20px; font-size: 14px; }
+  .pill[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+  /* hero */
+  .hero { position: relative; padding: 56px 0 40px; overflow: hidden; }
+  .glow { position: absolute; border-radius: 50%; background: rgba(47,191,113,.10); pointer-events: none; }
+  .glow.a { width: 420px; height: 420px; right: -140px; top: -120px; }
+  .glow.b { width: 240px; height: 240px; right: 30px; top: 10px; background: rgba(47,191,113,.08); }
+  .badge { display: inline-block; background: var(--soft); color: var(--brand); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; max-width: 720px; }
+  h1 span { color: var(--brand); }
+  .lead { margin-top: 18px; color: var(--mute); font-size: 18px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .meta { margin-top: 14px; color: var(--mute); font-size: 13px; }
+
+  /* business loop: left to right, soft vignette on both edges */
+  .loop { margin: 44px 0 8px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; width: max-content; animation: ltr 46s linear infinite; }
+  .track > div { display: flex; }
+  .biz { display: flex; align-items: center; gap: 12px; margin-right: 12px; padding: 12px 20px 12px 12px; background: var(--card); border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 14px; }
+  .biz i { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 18px; }
+  @keyframes ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } html { scroll-behavior: auto; } }
+
+  /* sections */
+  section { padding: 56px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+  h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -.015em; margin-top: 8px; }
+  .sub { color: var(--mute); margin-top: 10px; max-width: 560px; }
+  .grid { display: grid; gap: 14px; margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border-radius: var(--radius); padding: 26px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 20px; margin-bottom: 16px; }
+  .card h3 { font-size: 16px; font-weight: 700; }
+  .card p { color: var(--mute); font-size: 14.5px; margin-top: 6px; }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; margin-bottom: 14px; }
+
+  .check { list-style: none; margin-top: 26px; display: grid; gap: 12px; }
+  .check li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border-radius: 22px; padding: 16px 20px; }
+  .check b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); color: var(--brand); display: grid; place-items: center; font-size: 13px; }
+
+  /* feedback form */
+  form { background: var(--card); border-radius: var(--radius); padding: clamp(22px, 4vw, 40px); margin-top: 30px; display: grid; gap: 20px; }
+  .row { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  label.f { display: grid; gap: 7px; font-size: 13px; font-weight: 600; color: var(--mute); }
+  input[type=text], select, textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--field); border: 0; border-radius: 20px; padding: 14px 18px; outline: none; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px var(--fresh); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--field); color: var(--ink); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
+  .chips input:checked + span { background: var(--brand); color: #fff; }
+  .chips input:focus-visible + span { box-shadow: 0 0 0 2px var(--fresh); }
+  .legend { font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 8px; }
+  #status { font-size: 14px; min-height: 22px; }
+  #status.ok { color: var(--brand); } #status.err { color: #D92D20; }
+
+  footer { padding: 40px 0 56px; color: var(--mute); font-size: 13px; text-align: center; }
+  footer img { height: 30px; width: auto; margin: 0 auto 10px; opacity: .9; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <img src="assets/lissora-logo.png" alt="Lissora">
+    <a class="pill soft small" href="#feedback">Give feedback</a>
+  </nav>
+
+  <header class="hero">
+    <div class="glow a"></div><div class="glow b"></div>
+    <div style="position:relative">
+      <span class="badge">Pilot version for business owners</span>
+      <h1>Run your whole shop <span>from one phone.</span></h1>
+      <p class="lead">Sell, track stock and send invoices, even offline. Try Lissora in your own shop and tell us what to improve before the public launch.</p>
+      <div class="cta">
+        <a class="pill solid" id="dl" href="#install">Download for Android</a>
+        <a class="pill soft" href="#feedback">Share your feedback</a>
+      </div>
+      <p class="meta" id="ver">Android only for now · free to try</p>
+    </div>
+  </header>
+</div>
+
+<div class="loop" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<div class="wrap">
+  <section id="what">
+    <span class="eyebrow">What you can do</span>
+    <h2>Everything a small shop needs</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🛒</div><h3>Fast point of sale</h3><p>Tap an item to sell it. Your best sellers appear first.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Live stock tracking</h3><p>Know what is running low before a customer asks.</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>Debt management</h3><p>Record who owes you, set due dates and send reminders.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Branded invoices</h3><p>Share a clean invoice with your logo as an image or PDF.</p></div>
+      <div class="card"><div class="ic">📴</div><h3>Works offline</h3><p>Keep selling without data. Everything syncs when you reconnect.</p></div>
+      <div class="card"><div class="ic">👥</div><h3>Cashier logins</h3><p>Give staff their own login and choose what each can see.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <span class="eyebrow">Get started</span>
+    <h2>Install in three steps</h2>
+    <p class="sub">The pilot is shared as a file, not through the Play Store yet, so Android will ask for one extra permission.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Download the file</h3><p>Tap “Download for Android” on this page using your phone’s browser. The file is called lissora.apk.</p></div>
+      <div class="card"><div class="num">2</div><h3>Allow the install</h3><p>Open the file. If Android asks, allow your browser to install apps from this source. You can turn it off again afterwards.</p></div>
+      <div class="card"><div class="num">3</div><h3>Create your business</h3><p>Open Lissora, sign up, add a few items and make a test sale. It takes about five minutes.</p></div>
+    </div>
+    <p class="sub" style="margin-top:18px">If Android shows a warning that the app is from an unknown developer, that is normal for a pilot. Only install it from this page.</p>
+    <div class="cta"><a class="pill solid" id="dl2" href="#install">Download for Android</a></div>
+  </section>
+
+  <section id="try">
+    <span class="eyebrow">Your mission</span>
+    <h2>What we’d love you to try</h2>
+    <p class="sub">Use it for a few days in your real shop if you can. These are the things we most want to hear about.</p>
+    <ul class="check">
+      <li><b>1</b><span>Add your real items with prices and stock, and make a few sales.</span></li>
+      <li><b>2</b><span>Send an invoice to a customer and tell us how it looked.</span></li>
+      <li><b>3</b><span>Record a sale on credit, then record a part payment.</span></li>
+      <li><b>4</b><span>Turn off your data and make a sale offline.</span></li>
+      <li><b>5</b><span>Add a cashier and sell from their login.</span></li>
+      <li><b>6</b><span>Open Sales history and look up last week’s sales using a date range.</span></li>
+    </ul>
+  </section>
+
+  <section id="feedback">
+    <span class="eyebrow">Feedback</span>
+    <h2>Tell us how it went</h2>
+    <p class="sub">Honest answers help most, including the bad ones. It takes two minutes.</p>
+
+    <form id="fb" novalidate>
+      <div class="row">
+        <label class="f">Your name (optional)<input type="text" name="name" autocomplete="name"></label>
+        <label class="f">Business name<input type="text" name="business" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label class="f">Type of business
+          <select name="type">
+            <option value="">Choose one</option>
+            <option>Supermarket or provisions</option><option>Fashion and clothing</option><option>Pharmacy</option>
+            <option>Restaurant or cafe</option><option>Bakery</option><option>Salon or barbershop</option>
+            <option>Phones and electronics</option><option>Building materials</option><option>Auto parts</option>
+            <option>Fuel station</option><option>Hotel</option><option>Other</option>
+          </select>
+        </label>
+        <div>
+          <div class="legend">I use it as</div>
+          <div class="chips">
+            <label><input type="radio" name="role" value="Owner"><span>Owner</span></label>
+            <label><input type="radio" name="role" value="Cashier"><span>Cashier</span></label>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="legend">Overall, how was it? (1 = poor, 5 = excellent)</div>
+        <div class="chips">
+          <label><input type="radio" name="rating" value="1"><span>1</span></label>
+          <label><input type="radio" name="rating" value="2"><span>2</span></label>
+          <label><input type="radio" name="rating" value="3"><span>3</span></label>
+          <label><input type="radio" name="rating" value="4"><span>4</span></label>
+          <label><input type="radio" name="rating" value="5"><span>5</span></label>
+        </div>
+      </div>
+      <label class="f">What worked well?<textarea name="liked"></textarea></label>
+      <label class="f">What was confusing or slow?<textarea name="confusing"></textarea></label>
+      <label class="f">What is missing for your business?<textarea name="missing"></textarea></label>
+      <label class="f">Phone or WhatsApp number, if we may follow up (optional)<input type="text" name="contact" inputmode="tel" autocomplete="tel"></label>
+      <div>
+        <button class="pill solid" type="submit" id="send">Send feedback</button>
+        <p id="status" role="status" aria-live="polite" style="margin-top:12px"></p>
+      </div>
+    </form>
+  </section>
+</div>
+
+<footer>
+  <img src="assets/lissora-logo.png" alt="Lissora">
+  <div>Lissora by InoGr Technologies · Pilot version</div>
+</footer>
+
+<script>
+  // ------------------------------------------------------------------
+  // SET THESE BEFORE PUBLISHING (see GITHUB-PAGES.md)
+  // ------------------------------------------------------------------
+  const CONFIG = {
+    apkUrl: "https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/lissora.apk",
+    version: "2.0.0",
+    formEndpoint: "",   // optional: a Formspree address, e.g. https://formspree.io/f/xxxxxxxx (feedback arrives in your email)
+    whatsapp: "",       // optional: digits only with country code, e.g. 2348012345678 (used when no formEndpoint is set)
+    email: ""           // optional: last resort, opens the person's email app
+  };
+
+  // download buttons
+  const ready = !CONFIG.apkUrl.includes("YOUR-");
+  ["dl", "dl2"].forEach((id) => {
+    const a = document.getElementById(id);
+    if (ready) { a.href = CONFIG.apkUrl; a.setAttribute("download", "lissora.apk"); }
+    else { a.setAttribute("aria-disabled", "true"); a.textContent = "Download link coming soon"; }
+  });
+  if (ready) document.getElementById("ver").textContent = "Version " + CONFIG.version + " · Android only for now · free to try";
+
+  // business loop (left to right)
+  const BIZ = [["🛒","Supermarket","#DDF5E6"],["💊","Pharmacy","#D6F3F0"],["👗","Fashion","#FCE1EE"],["🍲","Restaurant","#FFE8D6"],
+    ["✂️","Salon","#EAE3FD"],["📱","Phones","#DCE8FD"],["🥐","Bakery","#FFF1CC"],["🧱","Building materials","#E5E9EF"],
+    ["🚗","Auto parts","#FDE0E0"],["☕","Cafe","#F3E6D6"],["⛽","Fuel station","#D8F1F7"],["🏨","Hotel","#FAF0C8"]];
+  const set = BIZ.map(([e, n, c]) => `<div class="biz"><i style="background:${c}">${e}</i>${n}</div>`).join("");
+  document.getElementById("track").innerHTML = `<div>${set}</div><div>${set}</div>`;
+
+  // feedback
+  const form = document.getElementById("fb");
+  const status = document.getElementById("status");
+  const say = (t, cls) => { status.textContent = t; status.className = cls || ""; };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form).entries());
+    if (!d.rating && !d.liked && !d.confusing && !d.missing) return say("Please add a rating or a few words first.", "err");
+
+    const text = [
+      "Lissora pilot feedback",
+      "Name: " + (d.name || "-"), "Business: " + (d.business || "-"), "Type: " + (d.type || "-"), "Role: " + (d.role || "-"),
+      "Rating: " + (d.rating || "-") + "/5",
+      "Worked well: " + (d.liked || "-"), "Confusing or slow: " + (d.confusing || "-"), "Missing: " + (d.missing || "-"),
+      "Contact: " + (d.contact || "-")
+    ].join("\n");
+
+    if (CONFIG.formEndpoint) {
+      const btn = document.getElementById("send");
+      btn.disabled = true; say("Sending…");
+      try {
+        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...d, message: text }) });
+        if (!r.ok) throw new Error("bad status");
+        form.reset(); say("Thank you! Your feedback has been sent.", "ok");
+      } catch { say("Could not send. Please check your connection and try again.", "err"); }
+      btn.disabled = false;
+    } else if (CONFIG.whatsapp) {
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      say("WhatsApp is opening. Press send there to finish.", "ok");
+    } else if (CONFIG.email) {
+      location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Lissora pilot feedback") + "&body=" + encodeURIComponent(text);
+      say("Your email app is opening. Press send there to finish.", "ok");
+    } else {
+      say("Feedback is not connected yet. Please tell us directly.", "err");
+    }
+  });
+</script>
+</body>
+</html>
