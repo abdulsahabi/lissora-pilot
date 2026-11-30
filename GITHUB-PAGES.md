@@ -45,3 +45,30 @@ Publish a new Release with a new `lissora.apk` and change `version` in `index.ht
 
 - Make sure `firestore.rules` is deployed in your Firebase console. The app's Firebase keys are public by design inside any APK, so the rules are what protect the data.
 - Use test or pilot accounts only. Do not promise owners their pilot data will carry over to the Play Store version.
+
+## Legal pages (privacy, terms, account deletion)
+
+The site includes three pages you can link from the app and from Google Play:
+
+- `privacy.html`: Privacy Policy
+- `terms.html`: Terms of Use
+- `delete-account.html`: how to request account and data deletion
+
+Their addresses will be:
+
+    https://YOUR-USERNAME.github.io/lissora-pilot/privacy.html
+    https://YOUR-USERNAME.github.io/lissora-pilot/terms.html
+    https://YOUR-USERNAME.github.io/lissora-pilot/delete-account.html
+
+The contact email on these pages and in the footer is `inogrworks@gmail.com`. To change it, use VS Code Replace in Files (Ctrl+Shift+H).
+
+Google Play asks for the privacy policy link and for a web link where people can request account deletion (use `delete-account.html`).
+Have a lawyer review the pages before the public launch.
+
+## Real app screenshots
+
+The "Screens" section shows drawn previews. To show real screenshots instead, save phone screenshots (PNG, any phone) with these exact names in `assets/screens/`:
+
+    sell.png   stock.png   invoice.png   debts.png   history.png
+
+Each one replaces its drawing automatically. Anything you leave out keeps showing the drawing. No code change needed.
