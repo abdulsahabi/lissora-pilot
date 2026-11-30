@@ -1,618 +1,2398 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lissora — Run your whole shop from one phone</title>
-<meta name="description" content="Sell, track stock and send invoices, even offline. Try the Lissora pilot for Android and help shape it.">
-<meta name="theme-color" content="#062A1E">
-<link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/lissora-icon.png">
-<style>
-  :root {
-    --bg: #F5F7F5; --card: #FFFFFF; --ink: #0A2E22; --mute: #5E6F64; --brand: #0B6B45; --fresh: #2FBF71;
-    --soft: #E8F5EE; --deep: #062A1E; --deep2: #0A3A2A; --field: #F1F4F2;
-    --font: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  [hidden] { display: none !important; }
-  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lissora — Run your whole shop from one phone</title>
+    <meta
+      name="description"
+      content="Lissora is a free-to-try point of sale app for Android. Sell, track stock, manage debts and send branded invoices, even offline. Built for small shops in Nigeria."
+    />
+    <meta
+      name="keywords"
+      content="point of sale app Nigeria, POS app Android, shop management app, inventory app, offline POS, invoice app, debt tracker, Lissora"
+    />
+    <meta name="author" content="InoGr Technologies" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#062A1E" />
+    <meta
+      name="google-site-verification"
+      content="w9ebuEH-nIriGX835OaVJNGYVlR0whkIzWMny7b5bDA"
+    />
+    <link rel="canonical" href="https://abdulsahabi.github.io/lissora-pilot/" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/lissora-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
 
-  /* ---------- fixed header with quick links ---------- */
-  .bar { position: fixed; inset: 0 0 auto 0; z-index: 50; color: #fff; transition: background .3s, color .3s; }
-  .bar.solid { background: rgba(245,247,245,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); }
-  .bar-in { width: min(1180px, 100% - 32px); margin-inline: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; height: 68px; }
-  .brand img { height: 32px; width: auto; }
-  .logo-c { display: none; } .bar.solid .logo-w { display: none; } .bar.solid .logo-c { display: block; }
-  .ql { display: flex; gap: 4px; justify-content: center; }
-  .ql a { padding: 8px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; opacity: .82; transition: background .2s, opacity .2s, color .2s; white-space: nowrap; }
-  .ql a:hover { opacity: 1; }
-  .ql a.on { background: rgba(255,255,255,.16); opacity: 1; }
-  .bar.solid .ql a.on { background: var(--soft); color: var(--brand); }
-  @media (max-width: 760px) {
-    html { scroll-padding-top: 112px; }
-    .bar-in { grid-template-columns: 1fr auto; grid-template-areas: "b c" "q q"; height: auto; padding: 10px 0 8px; row-gap: 8px; }
-    .brand { grid-area: b; } .cta-h { grid-area: c; } .ql { grid-area: q; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
-    .ql::-webkit-scrollbar { display: none; }
-    .ql a { padding: 7px 14px; }
-  }
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lissora" />
+    <meta property="og:locale" content="en_NG" />
+    <meta
+      property="og:title"
+      content="Lissora — Run your whole shop from one phone"
+    />
+    <meta
+      property="og:description"
+      content="Sell, track stock, manage debts and send branded invoices, even offline. Try the Lissora pilot for Android."
+    />
+    <meta
+      property="og:url"
+      content="https://abdulsahabi.github.io/lissora-pilot/"
+    />
+    <meta
+      property="og:image"
+      content="https://abdulsahabi.github.io/lissora-pilot/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Lissora: run your whole shop from one phone"
+    />
 
-  /* ---------- buttons ---------- */
-  .pill { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 28px; border-radius: 999px; font: 600 15px var(--font); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, opacity .2s, background .2s; white-space: nowrap; }
-  .pill:hover { opacity: .92; } .pill:active { transform: scale(.98); }
-  .pill.fresh { background: var(--fresh); color: var(--deep); }
-  .pill.glass { background: rgba(255,255,255,.12); color: #fff; }
-  .pill.solid { background: var(--brand); color: #fff; }
-  .pill.soft { background: var(--soft); color: var(--brand); }
-  .pill.sm { height: 42px; padding: 0 20px; font-size: 14px; }
-  .pill[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Lissora — Run your whole shop from one phone"
+    />
+    <meta
+      name="twitter:description"
+      content="Sell, track stock, manage debts and send branded invoices, even offline."
+    />
+    <meta
+      name="twitter:image"
+      content="https://abdulsahabi.github.io/lissora-pilot/assets/og-image.png"
+    />
 
-  /* ---------- hero ---------- */
-  .hero { position: relative; background: radial-gradient(1200px 600px at 85% -10%, #0F5A3D 0%, transparent 60%), linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%); color: #fff; border-radius: 0 0 48px 48px; overflow: hidden; padding: 150px 0 0; }
-  .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.4px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 70%); pointer-events: none; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 24px; }
-  .tag { display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,.1); color: #CFF3DF; font-size: 13px; font-weight: 600; padding: 7px 14px 7px 12px; border-radius: 999px; }
-  .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--fresh); box-shadow: 0 0 0 4px rgba(47,191,113,.25); }
-  h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; margin-top: 22px; }
-  h1 em { font-style: normal; color: var(--fresh); }
-  .lead { margin-top: 22px; font-size: clamp(16px, 2vw, 19px); color: #B9D6C8; max-width: 540px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .meta { margin-top: 16px; font-size: 13px; color: #8FB5A3; }
-  .stage { position: relative; display: grid; place-items: center; padding: 10px 0 0; min-height: 520px; }
-  .stage .phone { transform: rotate(5deg) translateY(36px); }
-  .float { position: absolute; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 20px; padding: 11px 16px 11px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); animation: bob 6s ease-in-out infinite; z-index: 4; }
-  .float b { display: block; font-size: 17px; line-height: 1.1; letter-spacing: -.01em; }
-  .float small { display: block; color: var(--mute); font-weight: 500; font-size: 11.5px; }
-  .float .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--soft); color: var(--brand); font-size: 18px; }
-  .f1 { left: 0; top: 70px; } .f2 { right: -6px; bottom: 120px; animation-delay: -3s; }
-  @keyframes bob { 50% { transform: translateY(-9px); } }
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://abdulsahabi.github.io/lissora-pilot/#org",
+            "name": "InoGr Technologies",
+            "url": "https://abdulsahabi.github.io/lissora-pilot/",
+            "logo": "https://abdulsahabi.github.io/lissora-pilot/assets/lissora-icon.png",
+            "email": "inogrworks@gmail.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://abdulsahabi.github.io/lissora-pilot/#website",
+            "url": "https://abdulsahabi.github.io/lissora-pilot/",
+            "name": "Lissora",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://abdulsahabi.github.io/lissora-pilot/#org"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Lissora",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android",
+            "description": "Point of sale and shop management app: sell, track stock, manage debts and send branded invoices, even offline.",
+            "url": "https://abdulsahabi.github.io/lissora-pilot/",
+            "image": "https://abdulsahabi.github.io/lissora-pilot/assets/og-image.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "NGN"
+            },
+            "publisher": {
+              "@id": "https://abdulsahabi.github.io/lissora-pilot/#org"
+            }
+          }
+        ]
+      }
+    </script>
 
-  /* business loop: left to right, soft vignette on both edges */
-  .loop { position: relative; margin-top: 56px; padding: 0 0 38px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .loop-t { text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8FB5A3; font-weight: 700; margin-bottom: 16px; }
-  .track { display: flex; width: max-content; animation: ltr 52s linear infinite; }
-  .track > div { display: flex; }
-  .biz { display: flex; align-items: center; gap: 11px; margin-right: 12px; padding: 9px 20px 9px 9px; background: rgba(255,255,255,.08); border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 14px; color: #E3F5EB; }
-  .biz i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 17px; }
-  @keyframes ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    <!-- Google tag (Google Analytics 4) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-R19Q25LB3D"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-R19Q25LB3D");
+    </script>
+    <style>
+      :root {
+        --bg: #f5f7f5;
+        --card: #ffffff;
+        --ink: #0a2e22;
+        --mute: #5e6f64;
+        --brand: #0b6b45;
+        --fresh: #2fbf71;
+        --soft: #e8f5ee;
+        --deep: #062a1e;
+        --deep2: #0a3a2a;
+        --field: #f1f4f2;
+        --font:
+          Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      svg.i {
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .wrap {
+        width: min(1180px, 100% - 40px);
+        margin-inline: auto;
+      }
 
-  /* ---------- sections ---------- */
-  section { padding: 96px 0; }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
-  h2 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; margin-top: 10px; max-width: 760px; }
-  .sub { color: var(--mute); margin-top: 14px; max-width: 580px; font-size: 17px; }
+      /* ---------- fixed header with quick links ---------- */
+      .bar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        color: #fff;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      .bar.solid {
+        background: rgba(245, 247, 245, 0.88);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        color: var(--ink);
+      }
+      .bar-in {
+        width: min(1180px, 100% - 32px);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        height: 68px;
+      }
+      .brand img {
+        height: 32px;
+        width: auto;
+      }
+      .logo-c {
+        display: none;
+      }
+      .bar.solid .logo-w {
+        display: none;
+      }
+      .bar.solid .logo-c {
+        display: block;
+      }
+      .ql {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+      }
+      .ql a {
+        padding: 8px 15px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        opacity: 0.82;
+        transition:
+          background 0.2s,
+          opacity 0.2s,
+          color 0.2s;
+        white-space: nowrap;
+      }
+      .ql a:hover {
+        opacity: 1;
+      }
+      .ql a.on {
+        background: rgba(255, 255, 255, 0.16);
+        opacity: 1;
+      }
+      .bar.solid .ql a.on {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      @media (max-width: 760px) {
+        html {
+          scroll-padding-top: 112px;
+        }
+        .bar-in {
+          grid-template-columns: 1fr auto;
+          grid-template-areas: "b c" "q q";
+          height: auto;
+          padding: 10px 0 8px;
+          row-gap: 8px;
+        }
+        .brand {
+          grid-area: b;
+        }
+        .cta-h {
+          grid-area: c;
+        }
+        .ql {
+          grid-area: q;
+          justify-content: flex-start;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .ql::-webkit-scrollbar {
+          display: none;
+        }
+        .ql a {
+          padding: 7px 14px;
+        }
+      }
 
-  /* bento features */
-  .bento { display: grid; gap: 14px; margin-top: 44px; grid-template-columns: repeat(6, 1fr); }
-  .tile { background: var(--card); border-radius: 32px; padding: 30px; overflow: hidden; display: flex; flex-direction: column; gap: 22px; }
-  .tile h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.2; }
-  .tile p { color: var(--mute); margin-top: 8px; font-size: 15.5px; max-width: 440px; }
-  .tile.dark { background: var(--brand); color: #fff; } .tile.dark p { color: #C5E8D6; }
-  .tile.deep { background: var(--deep); color: #fff; } .tile.deep p { color: #A9CDBB; }
-  .tile.soft { background: var(--soft); }
-  .s4 { grid-column: span 4; } .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s6 { grid-column: span 6; }
-  .viz { margin-top: auto; }
-  .mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .mini { background: rgba(255,255,255,.12); border-radius: 20px; padding: 14px; font-size: 13px; font-weight: 600; position: relative; }
-  .mini small { display: block; color: #C5E8D6; font-weight: 500; margin-top: 2px; }
-  .mini .rk { position: absolute; top: 10px; right: 10px; background: var(--fresh); color: var(--deep); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
-  .bar-row { display: grid; gap: 14px; }
-  .bl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-  .bl span:last-child { color: var(--mute); font-weight: 500; }
-  .track-b { height: 9px; border-radius: 9px; background: var(--soft); overflow: hidden; } .track-b i { display: block; height: 100%; border-radius: 9px; background: var(--brand); }
-  .track-b.low i { background: #F59E0B; }
-  .debt { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 20px; padding: 11px 14px 11px 11px; margin-top: 10px; }
-  .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; }
-  .debt div { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.3; } .debt small { display: block; color: var(--mute); font-weight: 500; font-size: 12px; }
-  .debt b { font-size: 14px; }
-  .rc { background: #fff; color: var(--ink); border-radius: 16px 16px 0 0; padding: 16px 16px 26px; font-size: 12.5px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; margin-bottom: -30px; padding-bottom: 38px; }
-  .rc .hd { display: flex; align-items: center; gap: 9px; font-weight: 700; margin-bottom: 10px; } .rc .hd img { width: 26px; height: 26px; border-radius: 8px; }
-  .rc .ln { display: flex; justify-content: space-between; padding: 3px 0; color: var(--mute); } .rc .tt { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; margin-top: 8px; padding-top: 8px; background: linear-gradient(90deg, var(--field) 50%, transparent 0) top / 8px 2px repeat-x; }
-  .sync { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .st { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--bg); }
-  .st.ok { background: var(--soft); color: var(--brand); } .st.off { background: #FFF3DC; color: #9A5B00; }
-  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .mem { background: rgba(255,255,255,.08); border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px; }
-  .mem div { font-size: 14px; font-weight: 600; line-height: 1.3; } .mem small { display: block; color: #A9CDBB; font-weight: 500; font-size: 12px; }
+      /* ---------- buttons ---------- */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        height: 52px;
+        padding: 0 28px;
+        border-radius: 999px;
+        font: 600 15px var(--font);
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          opacity 0.2s,
+          background 0.2s;
+        white-space: nowrap;
+      }
+      .pill:hover {
+        opacity: 0.92;
+      }
+      .pill:active {
+        transform: scale(0.98);
+      }
+      .pill.fresh {
+        background: var(--fresh);
+        color: var(--deep);
+      }
+      .pill.glass {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .pill.solid {
+        background: var(--brand);
+        color: #fff;
+      }
+      .pill.soft {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      .pill.sm {
+        height: 42px;
+        padding: 0 20px;
+        font-size: 14px;
+      }
+      .pill[aria-disabled="true"] {
+        opacity: 0.5;
+        pointer-events: none;
+      }
 
-  /* phones (screenshots) */
-  .phone { width: 240px; flex: none; background: #0B1411; border-radius: 40px; padding: 9px; position: relative; box-shadow: 0 34px 70px -28px rgba(3,20,13,.55); }
-  .phone::before { content: ""; position: absolute; left: 50%; top: 16px; transform: translateX(-50%); width: 60px; height: 16px; border-radius: 99px; background: #040806; z-index: 3; }
-  .scr { height: 468px; background: var(--bg); border-radius: 32px; overflow: hidden; position: relative; color: var(--ink); font-size: 10.5px; line-height: 1.35; text-align: left; }
-  .scr > img.real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
-  .mi { padding: 36px 12px 12px; display: flex; flex-direction: column; gap: 9px; height: 100%; }
-  .m-top { display: flex; justify-content: space-between; align-items: center; } .m-top b { font-size: 16px; letter-spacing: -.01em; }
-  .m-chip { background: var(--soft); color: var(--brand); border-radius: 99px; padding: 3px 9px; font-weight: 700; font-size: 9.5px; }
-  .m-search { background: #fff; border-radius: 99px; padding: 8px 12px; color: var(--mute); }
-  .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .m-tile { background: #fff; border-radius: 16px; padding: 9px; display: flex; flex-direction: column; gap: 1px; }
-  .m-n { font-weight: 700; font-size: 10.5px; } .m-p { color: var(--brand); font-weight: 800; font-size: 12.5px; } .m-s { color: var(--mute); font-size: 9px; }
-  .m-cart { margin-top: auto; background: var(--brand); color: #fff; border-radius: 99px; padding: 8px 8px 8px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-  .m-cart b { background: #fff; color: var(--brand); border-radius: 99px; padding: 6px 13px; }
-  .m-row { background: #fff; border-radius: 16px; padding: 10px; display: grid; gap: 6px; } .m-row .l { display: flex; justify-content: space-between; font-weight: 700; } .m-row .l span:last-child { color: var(--mute); font-weight: 500; }
-  .m-sum { background: var(--brand); color: #fff; border-radius: 20px; padding: 12px 14px; } .m-sum small { opacity: .8; display: block; } .m-sum b { font-size: 21px; letter-spacing: -.02em; }
-  .m-chips { display: flex; gap: 5px; flex-wrap: nowrap; overflow: hidden; } .m-chips span { background: #fff; border-radius: 99px; padding: 5px 9px; font-weight: 600; white-space: nowrap; } .m-chips span.on { background: var(--brand); color: #fff; }
-  .m-sale { background: #fff; border-radius: 14px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; } .m-sale small { color: var(--mute); display: block; } .m-sale b { font-size: 11.5px; }
-  .m-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; } .m-btns span { text-align: center; padding: 9px; border-radius: 99px; font-weight: 700; } .m-btns .a { background: var(--brand); color: #fff; } .m-btns .b { background: var(--soft); color: var(--brand); }
-  .scr .rc { margin: 4px 0 0; font-size: 10px; padding: 12px 12px 30px; } .scr .rc .hd img { width: 22px; height: 22px; }
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        background:
+          radial-gradient(
+            1200px 600px at 85% -10%,
+            #0f5a3d 0%,
+            transparent 60%
+          ),
+          linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%);
+        color: #fff;
+        border-radius: 0 0 48px 48px;
+        overflow: hidden;
+        padding: 150px 0 0;
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.09) 1px,
+          transparent 1.4px
+        );
+        background-size: 26px 26px;
+        -webkit-mask-image: radial-gradient(
+          ellipse at 70% 30%,
+          #000,
+          transparent 70%
+        );
+        mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 24px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #cff3df;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 14px 7px 12px;
+        border-radius: 999px;
+      }
+      .tag i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--fresh);
+        box-shadow: 0 0 0 4px rgba(47, 191, 113, 0.25);
+      }
+      h1 {
+        font-size: clamp(40px, 6.4vw, 76px);
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        margin-top: 22px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--fresh);
+      }
+      .lead {
+        margin-top: 22px;
+        font-size: clamp(16px, 2vw, 19px);
+        color: #b9d6c8;
+        max-width: 540px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+      .meta {
+        margin-top: 16px;
+        font-size: 13px;
+        color: #8fb5a3;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 10px 0 0;
+        min-height: 520px;
+      }
+      .stage .phone {
+        transform: rotate(5deg) translateY(36px);
+      }
+      .float {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 11px 16px 11px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+        animation: bob 6s ease-in-out infinite;
+        z-index: 4;
+      }
+      .float b {
+        display: block;
+        font-size: 17px;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .float small {
+        display: block;
+        color: var(--mute);
+        font-weight: 500;
+        font-size: 11.5px;
+      }
+      .float .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        color: var(--brand);
+        font-size: 18px;
+      }
+      .f1 {
+        left: 0;
+        top: 70px;
+      }
+      .f2 {
+        right: -6px;
+        bottom: 120px;
+        animation-delay: -3s;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-9px);
+        }
+      }
 
-  .scr .debt { margin-top: 0; padding: 8px 10px 8px 8px; gap: 8px; flex: none; }
-  .scr .debt div { font-size: 11px; white-space: nowrap; } .scr .debt small { font-size: 9.5px; } .scr .debt b { font-size: 11px; white-space: nowrap; }
-  .scr .av { width: 28px; height: 28px; font-size: 10.5px; }
-  .rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
-  .arrows button:hover { background: var(--brand); color: #fff; }
-  .rail { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 46px max(20px, calc((100vw - 1180px) / 2)) 14px; scrollbar-width: none; margin-top: 8px; outline: none; }
-  .rail::-webkit-scrollbar { display: none; }
-  .shot { scroll-snap-align: start; scroll-margin-left: max(20px, calc((100vw - 1180px) / 2)); flex: none; width: 240px; }
-  .shot .phone { transition: transform .35s; } .shot:hover .phone { transform: translateY(-8px); }
-  .shot h3 { font-size: 16px; margin-top: 20px; letter-spacing: -.01em; } .shot p { color: var(--mute); font-size: 14px; margin-top: 4px; }
-  .shots { background: linear-gradient(180deg, var(--soft), var(--bg)); }
+      /* business loop: left to right, soft vignette on both edges */
+      .loop {
+        position: relative;
+        margin-top: 56px;
+        padding: 0 0 38px;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 12%,
+          #000 88%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 12%,
+          #000 88%,
+          transparent
+        );
+      }
+      .loop-t {
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8fb5a3;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .track {
+        display: flex;
+        width: max-content;
+        animation: ltr 52s linear infinite;
+      }
+      .track > div {
+        display: flex;
+      }
+      .biz {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-right: 12px;
+        padding: 9px 20px 9px 9px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        white-space: nowrap;
+        font-weight: 600;
+        font-size: 14px;
+        color: #e3f5eb;
+      }
+      .biz i {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: 17px;
+      }
+      @keyframes ltr {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
 
-  /* install band */
-  .band { background: var(--deep); color: #fff; border-radius: 48px; margin: 0 16px; padding: 88px 0; position: relative; overflow: hidden; }
-  .band .eyebrow { color: var(--fresh); } .band .sub { color: #A9CDBB; }
-  .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
-  .step { background: rgba(255,255,255,.06); border-radius: 30px; padding: 30px; position: relative; overflow: hidden; }
-  .step .n { font-size: 84px; font-weight: 800; letter-spacing: -.05em; line-height: .9; color: rgba(47,191,113,.22); }
-  .step h3 { font-size: 20px; margin-top: 14px; } .step p { color: #A9CDBB; font-size: 15px; margin-top: 8px; }
-  .try { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
-  .try span { display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,.08); padding: 10px 18px 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #DDF2E7; }
-  .try svg { color: var(--fresh); }
-  .band .cta-row { margin-top: 36px; }
-  .warn { margin-top: 22px; font-size: 13.5px; color: #8FB5A3; max-width: 620px; }
+      /* ---------- sections ---------- */
+      section {
+        padding: 96px 0;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--brand);
+      }
+      h2 {
+        font-size: clamp(30px, 4.6vw, 50px);
+        line-height: 1.06;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-top: 10px;
+        max-width: 760px;
+      }
+      .sub {
+        color: var(--mute);
+        margin-top: 14px;
+        max-width: 580px;
+        font-size: 17px;
+      }
 
-  /* feedback */
-  .fb-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
-  .direct { display: grid; gap: 10px; margin-top: 28px; }
-  form { background: var(--card); border-radius: 32px; padding: clamp(22px, 3.4vw, 38px); display: grid; gap: 18px; }
-  .row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  label.f { display: grid; gap: 7px; font-size: 13px; font-weight: 600; color: var(--mute); }
-  input[type=text], select, textarea { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--field); border: 0; border-radius: 20px; padding: 14px 18px; outline: none; }
-  textarea { min-height: 92px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px var(--fresh); }
-  .legend { font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips input { position: absolute; opacity: 0; pointer-events: none; }
-  .chips span { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--field); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
-  .chips input:checked + span { background: var(--brand); color: #fff; } .chips input:focus-visible + span { box-shadow: 0 0 0 2px var(--fresh); }
-  #status { font-size: 14px; min-height: 22px; margin-top: 10px; } #status.ok { color: var(--brand); } #status.err { color: #D92D20; }
+      /* bento features */
+      .bento {
+        display: grid;
+        gap: 14px;
+        margin-top: 44px;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .tile {
+        background: var(--card);
+        border-radius: 32px;
+        padding: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .tile h3 {
+        font-size: 22px;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+      }
+      .tile p {
+        color: var(--mute);
+        margin-top: 8px;
+        font-size: 15.5px;
+        max-width: 440px;
+      }
+      .tile.dark {
+        background: var(--brand);
+        color: #fff;
+      }
+      .tile.dark p {
+        color: #c5e8d6;
+      }
+      .tile.deep {
+        background: var(--deep);
+        color: #fff;
+      }
+      .tile.deep p {
+        color: #a9cdbb;
+      }
+      .tile.soft {
+        background: var(--soft);
+      }
+      .s4 {
+        grid-column: span 4;
+      }
+      .s2 {
+        grid-column: span 2;
+      }
+      .s3 {
+        grid-column: span 3;
+      }
+      .s6 {
+        grid-column: span 6;
+      }
+      .viz {
+        margin-top: auto;
+      }
+      .mini-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .mini {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        position: relative;
+      }
+      .mini small {
+        display: block;
+        color: #c5e8d6;
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .mini .rk {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--fresh);
+        color: var(--deep);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+      }
+      .bar-row {
+        display: grid;
+        gap: 14px;
+      }
+      .bl {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .bl span:last-child {
+        color: var(--mute);
+        font-weight: 500;
+      }
+      .track-b {
+        height: 9px;
+        border-radius: 9px;
+        background: var(--soft);
+        overflow: hidden;
+      }
+      .track-b i {
+        display: block;
+        height: 100%;
+        border-radius: 9px;
+        background: var(--brand);
+      }
+      .track-b.low i {
+        background: #f59e0b;
+      }
+      .debt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--bg);
+        border-radius: 20px;
+        padding: 11px 14px 11px 11px;
+        margin-top: 10px;
+      }
+      .av {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 14px;
+        flex: none;
+      }
+      .debt div {
+        flex: 1;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .debt small {
+        display: block;
+        color: var(--mute);
+        font-weight: 500;
+        font-size: 12px;
+      }
+      .debt b {
+        font-size: 14px;
+      }
+      .rc {
+        background: #fff;
+        color: var(--ink);
+        border-radius: 16px 16px 0 0;
+        padding: 16px 16px 26px;
+        font-size: 12.5px;
+        -webkit-mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50% / 14px 100%;
+        mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50% / 14px 100%;
+        margin-bottom: -30px;
+        padding-bottom: 38px;
+      }
+      .rc .hd {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .rc .hd img {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+      }
+      .rc .ln {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        color: var(--mute);
+      }
+      .rc .tt {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 15px;
+        margin-top: 8px;
+        padding-top: 8px;
+        background: linear-gradient(90deg, var(--field) 50%, transparent 0)
+          top / 8px 2px repeat-x;
+      }
+      .sync {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--bg);
+      }
+      .st.ok {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      .st.off {
+        background: #fff3dc;
+        color: #9a5b00;
+      }
+      .team {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .mem {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mem div {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .mem small {
+        display: block;
+        color: #a9cdbb;
+        font-weight: 500;
+        font-size: 12px;
+      }
 
-  footer { padding: 64px 0 48px; }
-  .foot { display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: space-between; align-items: flex-start; }
-  .foot img { height: 34px; width: auto; }
-  .foot p { color: var(--mute); font-size: 14px; margin-top: 12px; max-width: 320px; }
-  .flinks { display: grid; gap: 8px; font-size: 14px; } .flinks b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-bottom: 2px; }
-  .flinks a { text-decoration: none; font-weight: 500; } .flinks a:hover { color: var(--brand); }
-  .copy { color: var(--mute); font-size: 13px; margin-top: 40px; }
+      /* phones (screenshots) */
+      .phone {
+        width: 240px;
+        flex: none;
+        background: #0b1411;
+        border-radius: 40px;
+        padding: 9px;
+        position: relative;
+        box-shadow: 0 34px 70px -28px rgba(3, 20, 13, 0.55);
+      }
+      .phone::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 16px;
+        border-radius: 99px;
+        background: #040806;
+        z-index: 3;
+      }
+      .scr {
+        height: 468px;
+        background: var(--bg);
+        border-radius: 32px;
+        overflow: hidden;
+        position: relative;
+        color: var(--ink);
+        font-size: 10.5px;
+        line-height: 1.35;
+        text-align: left;
+      }
+      .scr > img.real {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2;
+      }
+      .mi {
+        padding: 36px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        height: 100%;
+      }
+      .m-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .m-top b {
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+      .m-chip {
+        background: var(--soft);
+        color: var(--brand);
+        border-radius: 99px;
+        padding: 3px 9px;
+        font-weight: 700;
+        font-size: 9.5px;
+      }
+      .m-search {
+        background: #fff;
+        border-radius: 99px;
+        padding: 8px 12px;
+        color: var(--mute);
+      }
+      .m-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .m-tile {
+        background: #fff;
+        border-radius: 16px;
+        padding: 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .m-n {
+        font-weight: 700;
+        font-size: 10.5px;
+      }
+      .m-p {
+        color: var(--brand);
+        font-weight: 800;
+        font-size: 12.5px;
+      }
+      .m-s {
+        color: var(--mute);
+        font-size: 9px;
+      }
+      .m-cart {
+        margin-top: auto;
+        background: var(--brand);
+        color: #fff;
+        border-radius: 99px;
+        padding: 8px 8px 8px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+      }
+      .m-cart b {
+        background: #fff;
+        color: var(--brand);
+        border-radius: 99px;
+        padding: 6px 13px;
+      }
+      .m-row {
+        background: #fff;
+        border-radius: 16px;
+        padding: 10px;
+        display: grid;
+        gap: 6px;
+      }
+      .m-row .l {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+      .m-row .l span:last-child {
+        color: var(--mute);
+        font-weight: 500;
+      }
+      .m-sum {
+        background: var(--brand);
+        color: #fff;
+        border-radius: 20px;
+        padding: 12px 14px;
+      }
+      .m-sum small {
+        opacity: 0.8;
+        display: block;
+      }
+      .m-sum b {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+      .m-chips {
+        display: flex;
+        gap: 5px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+      .m-chips span {
+        background: #fff;
+        border-radius: 99px;
+        padding: 5px 9px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .m-chips span.on {
+        background: var(--brand);
+        color: #fff;
+      }
+      .m-sale {
+        background: #fff;
+        border-radius: 14px;
+        padding: 9px 11px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .m-sale small {
+        color: var(--mute);
+        display: block;
+      }
+      .m-sale b {
+        font-size: 11.5px;
+      }
+      .m-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        margin-top: auto;
+      }
+      .m-btns span {
+        text-align: center;
+        padding: 9px;
+        border-radius: 99px;
+        font-weight: 700;
+      }
+      .m-btns .a {
+        background: var(--brand);
+        color: #fff;
+      }
+      .m-btns .b {
+        background: var(--soft);
+        color: var(--brand);
+      }
+      .scr .rc {
+        margin: 4px 0 0;
+        font-size: 10px;
+        padding: 12px 12px 30px;
+      }
+      .scr .rc .hd img {
+        width: 22px;
+        height: 22px;
+      }
 
-  /* motion */
-  html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  html.js .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .track, .float { animation: none; } html { scroll-behavior: auto; } html.js .rv { opacity: 1; transform: none; transition: none; } }
+      .scr .debt {
+        margin-top: 0;
+        padding: 8px 10px 8px 8px;
+        gap: 8px;
+        flex: none;
+      }
+      .scr .debt div {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .scr .debt small {
+        font-size: 9.5px;
+      }
+      .scr .debt b {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .scr .av {
+        width: 28px;
+        height: 28px;
+        font-size: 10.5px;
+      }
+      .rail-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .arrows {
+        display: flex;
+        gap: 10px;
+      }
+      .arrows button {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        color: var(--ink);
+        font-size: 20px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .arrows button:hover {
+        background: var(--brand);
+        color: #fff;
+      }
+      .rail {
+        display: flex;
+        gap: 28px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 46px max(20px, calc((100vw - 1180px) / 2)) 14px;
+        scrollbar-width: none;
+        margin-top: 8px;
+        outline: none;
+      }
+      .rail::-webkit-scrollbar {
+        display: none;
+      }
+      .shot {
+        scroll-snap-align: start;
+        scroll-margin-left: max(20px, calc((100vw - 1180px) / 2));
+        flex: none;
+        width: 240px;
+      }
+      .shot .phone {
+        transition: transform 0.35s;
+      }
+      .shot:hover .phone {
+        transform: translateY(-8px);
+      }
+      .shot h3 {
+        font-size: 16px;
+        margin-top: 20px;
+        letter-spacing: -0.01em;
+      }
+      .shot p {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .shots {
+        background: linear-gradient(180deg, var(--soft), var(--bg));
+      }
 
-  @media (max-width: 900px) {
-    section { padding: 72px 0; }
-    .hero { padding-top: 176px; border-radius: 0 0 36px 36px; }
-    .hero-grid { grid-template-columns: 1fr; }
-    .stage { min-height: 470px; margin-top: 10px; overflow: hidden; }
-    .f1 { left: 4px; top: 0; } .f2 { right: 4px; bottom: 90px; }
-    .stage .phone { transform: rotate(4deg) translateY(62px); }
-    .bento { grid-template-columns: 1fr; } .s4, .s3, .s2, .s6 { grid-column: auto; }
-    .mini-row { grid-template-columns: 1fr 1fr; } .team { grid-template-columns: 1fr; }
-    .steps3, .fb-grid { grid-template-columns: 1fr; }
-    .band { border-radius: 36px; margin: 0 10px; padding: 64px 0; }
-  }
-</style>
-</head>
-<body>
+      /* install band */
+      .band {
+        background: var(--deep);
+        color: #fff;
+        border-radius: 48px;
+        margin: 0 16px;
+        padding: 88px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .band .eyebrow {
+        color: var(--fresh);
+      }
+      .band .sub {
+        color: #a9cdbb;
+      }
+      .steps3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 44px;
+      }
+      .step {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 30px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .step .n {
+        font-size: 84px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.9;
+        color: rgba(47, 191, 113, 0.22);
+      }
+      .step h3 {
+        font-size: 20px;
+        margin-top: 14px;
+      }
+      .step p {
+        color: #a9cdbb;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+      .try {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 40px;
+      }
+      .try span {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 10px 18px 10px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #ddf2e7;
+      }
+      .try svg {
+        color: var(--fresh);
+      }
+      .band .cta-row {
+        margin-top: 36px;
+      }
+      .warn {
+        margin-top: 22px;
+        font-size: 13.5px;
+        color: #8fb5a3;
+        max-width: 620px;
+      }
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h6.9a2 2 0 0 0 1.9-1.4L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
-  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.4M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2-1.6M8.5 16.4a5 5 0 0 1 3.5-1.4M12 20h.01M2 2l20 20"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3 7l9 6 9-6"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></symbol>
-</svg>
+      /* feedback */
+      .fb-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .direct {
+        display: grid;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      form {
+        background: var(--card);
+        border-radius: 32px;
+        padding: clamp(22px, 3.4vw, 38px);
+        display: grid;
+        gap: 18px;
+      }
+      .row {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      label.f {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mute);
+      }
+      input[type="text"],
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--field);
+        border: 0;
+        border-radius: 20px;
+        padding: 14px 18px;
+        outline: none;
+      }
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        box-shadow: 0 0 0 2px var(--fresh);
+      }
+      .legend {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mute);
+        margin-bottom: 8px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .chips span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 46px;
+        height: 42px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: var(--field);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .chips input:checked + span {
+        background: var(--brand);
+        color: #fff;
+      }
+      .chips input:focus-visible + span {
+        box-shadow: 0 0 0 2px var(--fresh);
+      }
+      #status {
+        font-size: 14px;
+        min-height: 22px;
+        margin-top: 10px;
+      }
+      #status.ok {
+        color: var(--brand);
+      }
+      #status.err {
+        color: #d92d20;
+      }
 
-<!-- fixed header + quick links -->
-<header class="bar" id="bar">
-  <div class="bar-in">
-    <a class="brand" href="#home" aria-label="Lissora home">
-      <img class="logo-w" src="assets/lissora-logo-white.png" alt="Lissora">
-      <img class="logo-c" src="assets/lissora-logo.png" alt="">
-    </a>
-    <nav class="ql" aria-label="Quick links">
-      <a href="#features" data-s="features">Features</a>
-      <a href="#screens" data-s="screens">Screens</a>
-      <a href="#install" data-s="install">Install</a>
-      <a href="#feedback" data-s="feedback">Feedback</a>
-    </nav>
-    <a class="pill fresh sm cta-h" id="dl0" href="#install"><svg class="i"><use href="#i-down"/></svg>Get the app</a>
-  </div>
-</header>
+      footer {
+        padding: 64px 0 48px;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px 48px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .foot img {
+        height: 34px;
+        width: auto;
+      }
+      .foot p {
+        color: var(--mute);
+        font-size: 14px;
+        margin-top: 12px;
+        max-width: 320px;
+      }
+      .flinks {
+        display: grid;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .flinks b {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 2px;
+      }
+      .flinks a {
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .flinks a:hover {
+        color: var(--brand);
+      }
+      .copy {
+        color: var(--mute);
+        font-size: 13px;
+        margin-top: 40px;
+      }
 
-<!-- hero -->
-<div class="hero" id="home">
-  <div class="dots"></div>
-  <div class="wrap hero-grid">
-    <div class="copy-h rv">
-      <span class="tag"><i></i>Pilot version · Android · Free to try</span>
-      <h1>Run your whole shop <em>from one phone.</em></h1>
-      <p class="lead">Sell, track stock and send invoices, even when the network is down. Try Lissora in your own shop and help us shape it before the public launch.</p>
-      <div class="cta-row">
-        <a class="pill fresh" id="dl" href="#install"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
-        <a class="pill glass" href="#screens">See the app</a>
+      /* motion */
+      html.js .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      html.js .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .track,
+        .float {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+        html.js .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        section {
+          padding: 72px 0;
+        }
+        .hero {
+          padding-top: 176px;
+          border-radius: 0 0 36px 36px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          min-height: 0;
+          margin-top: 10px;
+          padding: 56px 0 92px;
+          overflow: visible;
+        }
+        .f1 {
+          left: 4px;
+          top: 0;
+        }
+        .f2 {
+          right: 4px;
+          bottom: 6px;
+        }
+        .stage .phone {
+          transform: rotate(3deg);
+        }
+        .bento {
+          grid-template-columns: 1fr;
+        }
+        .s4,
+        .s3,
+        .s2,
+        .s6 {
+          grid-column: auto;
+        }
+        .mini-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .team {
+          grid-template-columns: 1fr;
+        }
+        .steps3,
+        .fb-grid {
+          grid-template-columns: 1fr;
+        }
+        .band {
+          border-radius: 36px;
+          margin: 0 10px;
+          padding: 64px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <path
+          d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h6.9a2 2 0 0 0 1.9-1.4L20 8H6.2"
+        />
+        <circle cx="9.5" cy="19.5" r="1.2" />
+        <circle cx="17" cy="19.5" r="1.2" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="M21 8 12 3 3 8v8l9 5 9-5V8z" />
+        <path d="M3 8l9 5 9-5M12 13v8" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z" />
+        <path d="M9 8h6M9 12h6" />
+      </symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24">
+        <path
+          d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.4M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2-1.6M8.5 16.4a5 5 0 0 1 3.5-1.4M12 20h.01M2 2l20 20"
+        />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
+      </symbol>
+      <symbol id="i-left" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24">
+        <path d="M9 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24">
+        <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <path
+          d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"
+        />
+        <path d="M3 7l9 6 9-6" />
+      </symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24">
+        <path d="M8 2v4M16 2v4M3 10h18" />
+        <path
+          d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+        />
+      </symbol>
+    </svg>
+
+    <!-- fixed header + quick links -->
+    <header class="bar" id="bar">
+      <div class="bar-in">
+        <a class="brand" href="#home" aria-label="Lissora home">
+          <img
+            class="logo-w"
+            src="assets/lissora-logo-white.png"
+            alt="Lissora"
+          />
+          <img class="logo-c" src="assets/lissora-logo.png" alt="" />
+        </a>
+        <nav class="ql" aria-label="Quick links">
+          <a href="#features" data-s="features">Features</a>
+          <a href="#screens" data-s="screens">Screens</a>
+          <a href="#install" data-s="install">Install</a>
+          <a href="#feedback" data-s="feedback">Feedback</a>
+        </nav>
+        <a class="pill fresh sm cta-h" id="dl0" href="#install"
+          ><svg class="i"><use href="#i-down" /></svg>Get the app</a
+        >
       </div>
-      <p class="meta" id="ver">Android only for now · free to try</p>
-    </div>
+    </header>
 
-    <div class="stage rv">
-      <div class="float f1"><span class="ic"><svg class="i"><use href="#i-trend"/></svg></span><span><small>Sold today</small><b>₦48,500</b></span></div>
-      <div class="phone"><div class="scr">
-        <div class="mi">
-          <div class="m-top"><b>Sell</b><span class="m-chip">● Online</span></div>
-          <div class="m-search">Search items</div>
-          <div class="m-grid">
-            <div class="m-tile"><span class="m-n">Indomie carton</span><span class="m-p">₦8,200</span><span class="m-s">24 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Peak milk tin</span><span class="m-p">₦1,850</span><span class="m-s">61 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Rice 5kg</span><span class="m-p">₦7,800</span><span class="m-s">18 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Table water</span><span class="m-p">₦300</span><span class="m-s">120 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Sugar 1kg</span><span class="m-p">₦1,600</span><span class="m-s">35 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Veg oil 1L</span><span class="m-p">₦2,900</span><span class="m-s">42 in stock</span></div>
+    <!-- hero -->
+    <div class="hero" id="home">
+      <div class="dots"></div>
+      <div class="wrap hero-grid">
+        <div class="copy-h rv">
+          <span class="tag"><i></i>Pilot version · Android · Free to try</span>
+          <h1>Run your whole shop <em>from one phone.</em></h1>
+          <p class="lead">
+            Sell, track stock and send invoices, even when the network is down.
+            Try Lissora in your own shop and help us shape it before the public
+            launch.
+          </p>
+          <div class="cta-row">
+            <a class="pill fresh" id="dl" href="#install"
+              ><svg class="i"><use href="#i-down" /></svg>Download for
+              Android</a
+            >
+            <a class="pill glass" href="#screens">See the app</a>
           </div>
-          <div class="m-cart"><span>3 items · ₦12,450</span><b>Charge</b></div>
+          <p class="meta" id="ver">Android only for now · free to try</p>
         </div>
-      </div></div>
-      <div class="float f2"><span class="ic"><svg class="i"><use href="#i-wifi-off"/></svg></span><span><small>No network?</small><b>Keeps selling</b></span></div>
-    </div>
-  </div>
 
-  <div class="loop" aria-hidden="true">
-    <div class="loop-t">Built for every kind of business</div>
-    <div class="track" id="track"></div>
-  </div>
-</div>
-
-<!-- features -->
-<section id="features">
-  <div class="wrap">
-    <span class="eyebrow">What you get</span>
-    <h2 class="rv">Everything a busy shop needs, nothing it doesn’t.</h2>
-    <p class="sub rv">Lissora does a few things and does them fast, so you can serve the next customer instead of fighting the app.</p>
-
-    <div class="bento">
-      <article class="tile dark s4 rv">
-        <div><h3>Fast point of sale</h3><p>Tap an item to sell it. Your best sellers come first, so what you sell most is always under your thumb.</p></div>
-        <div class="viz mini-row">
-          <div class="mini"><span class="rk">Top</span>Indomie<small>₦8,200</small></div>
-          <div class="mini">Peak milk<small>₦1,850</small></div>
-          <div class="mini">Rice 5kg<small>₦7,800</small></div>
-          <div class="mini">Table water<small>₦300</small></div>
-        </div>
-      </article>
-      <article class="tile s2 rv">
-        <div><h3>Live stock</h3><p>See what is running low before a customer asks.</p></div>
-        <div class="viz bar-row">
-          <div><div class="bl"><span>Rice 5kg</span><span>18 left</span></div><div class="track-b"><i style="width:72%"></i></div></div>
-          <div><div class="bl"><span>Sugar 1kg</span><span>9 left</span></div><div class="track-b"><i style="width:38%"></i></div></div>
-          <div><div class="bl"><span>Veg oil 1L</span><span>3 left</span></div><div class="track-b low"><i style="width:12%"></i></div></div>
-        </div>
-      </article>
-      <article class="tile s2 rv">
-        <div><h3>Debts, under control</h3><p>Know who owes you, how much and since when.</p></div>
-        <div class="viz">
-          <div class="debt"><span class="av" style="background:#DDF5E6;color:#0B6B45">AM</span><div>Aisha M.<small>Due 3 Dec</small></div><b>₦12,000</b></div>
-          <div class="debt"><span class="av" style="background:#FFF1CC;color:#9A5B00">KB</span><div>Kabiru B.<small>Due 8 Dec</small></div><b>₦6,500</b></div>
-        </div>
-      </article>
-      <article class="tile soft s2 rv">
-        <div><h3>Branded invoices</h3><p>Share a clean invoice with your logo as an image or PDF.</p></div>
-        <div class="viz"><div class="rc">
-          <div class="hd"><img src="assets/lissora-symbol.png" alt="">Mama Joy Provisions</div>
-          <div class="ln"><span>Rice 5kg × 2</span><span>₦15,600</span></div>
-          <div class="ln"><span>Peak milk × 3</span><span>₦5,550</span></div>
-          <div class="tt"><span>Total</span><span>₦21,150</span></div>
-        </div></div>
-      </article>
-      <article class="tile s2 rv">
-        <div><h3>Works offline</h3><p>Keep selling without data. Everything syncs when you reconnect.</p></div>
-        <div class="viz sync"><span class="st off"><svg class="i"><use href="#i-wifi-off"/></svg>3 sales waiting</span><span class="st ok"><svg class="i"><use href="#i-check"/></svg>Synced</span></div>
-      </article>
-      <article class="tile deep s6 rv">
-        <div><h3>Cashier logins</h3><p>Give each staff member their own login and decide what they can do.</p></div>
-        <div class="viz team">
-          <div class="mem"><span class="av" style="background:#DDF5E6;color:#0B6B45">AH</span><div>Aisha<small>Can sell</small></div></div>
-          <div class="mem"><span class="av" style="background:#DCE8FD;color:#1E40AF">MU</span><div>Musa<small>Can sell and edit items</small></div></div>
-          <div class="mem"><span class="av" style="background:#FFE8D6;color:#C2410C">HA</span><div>Hauwa<small>Full access</small></div></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- screenshots -->
-<section class="shots" id="screens">
-  <div class="wrap rail-head">
-    <div>
-      <span class="eyebrow">Take a look</span>
-      <h2 class="rv">See it before you install it.</h2>
-    </div>
-    <div class="arrows">
-      <button type="button" id="prev" aria-label="Previous screens"><svg class="i"><use href="#i-left"/></svg></button>
-      <button type="button" id="next" aria-label="Next screens"><svg class="i"><use href="#i-right"/></svg></button>
-    </div>
-  </div>
-
-  <!-- To use real screenshots: save phone screenshots as assets/screens/sell.png, stock.png, invoice.png, debts.png, history.png. They replace the drawings automatically. -->
-  <div class="rail" id="rail" tabindex="0" aria-label="App screenshots">
-    <figure class="shot">
-      <div class="phone"><div class="scr">
-        <img class="real" src="assets/screens/sell.png" alt="Lissora Sell screen" onerror="this.remove()">
-        <div class="mi">
-          <div class="m-top"><b>Sell</b><span class="m-chip">● Online</span></div>
-          <div class="m-search">Search items</div>
-          <div class="m-grid">
-            <div class="m-tile"><span class="m-n">Indomie carton</span><span class="m-p">₦8,200</span><span class="m-s">24 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Peak milk tin</span><span class="m-p">₦1,850</span><span class="m-s">61 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Rice 5kg</span><span class="m-p">₦7,800</span><span class="m-s">18 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Table water</span><span class="m-p">₦300</span><span class="m-s">120 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Sugar 1kg</span><span class="m-p">₦1,600</span><span class="m-s">35 in stock</span></div>
-            <div class="m-tile"><span class="m-n">Veg oil 1L</span><span class="m-p">₦2,900</span><span class="m-s">42 in stock</span></div>
+        <div class="stage rv">
+          <div class="float f1">
+            <span class="ic"
+              ><svg class="i"><use href="#i-trend" /></svg></span
+            ><span><small>Sold today</small><b>₦48,500</b></span>
           </div>
-          <div class="m-cart"><span>3 items · ₦12,450</span><b>Charge</b></div>
-        </div>
-      </div></div>
-      <figcaption><h3>Sell in two taps</h3><p>Best sellers first.</p></figcaption>
-    </figure>
-
-    <figure class="shot">
-      <div class="phone"><div class="scr">
-        <img class="real" src="assets/screens/stock.png" alt="Lissora Stock screen" onerror="this.remove()">
-        <div class="mi">
-          <div class="m-top"><b>Stock</b><span class="m-chip">3 low</span></div>
-          <div class="m-search">Search items</div>
-          <div class="m-row"><div class="l"><span>Rice 5kg</span><span>18 left</span></div><div class="track-b"><i style="width:72%"></i></div></div>
-          <div class="m-row"><div class="l"><span>Sugar 1kg</span><span>9 left</span></div><div class="track-b"><i style="width:38%"></i></div></div>
-          <div class="m-row"><div class="l"><span>Veg oil 1L</span><span>3 left</span></div><div class="track-b low"><i style="width:12%"></i></div></div>
-          <div class="m-row"><div class="l"><span>Peak milk tin</span><span>61 left</span></div><div class="track-b"><i style="width:90%"></i></div></div>
-          <div class="m-row"><div class="l"><span>Table water</span><span>120 left</span></div><div class="track-b"><i style="width:100%"></i></div></div>
-        </div>
-      </div></div>
-      <figcaption><h3>Stock you can trust</h3><p>Low items stand out.</p></figcaption>
-    </figure>
-
-    <figure class="shot">
-      <div class="phone"><div class="scr">
-        <img class="real" src="assets/screens/invoice.png" alt="Lissora invoice" onerror="this.remove()">
-        <div class="mi">
-          <div class="m-top"><b>Invoice</b><span class="m-chip">Paid · Cash</span></div>
-          <div class="rc">
-            <div class="hd"><img src="assets/lissora-symbol.png" alt="">Mama Joy Provisions</div>
-            <div class="ln"><span>INV-0142</span><span>29 Nov 2026</span></div>
-            <div class="ln"><span>Rice 5kg × 2</span><span>₦15,600</span></div>
-            <div class="ln"><span>Peak milk × 3</span><span>₦5,550</span></div>
-            <div class="ln"><span>Table water × 4</span><span>₦1,200</span></div>
-            <div class="tt"><span>Total</span><span>₦22,350</span></div>
+          <div class="phone">
+            <div class="scr">
+              <div class="mi">
+                <div class="m-top">
+                  <b>Sell</b><span class="m-chip">● Online</span>
+                </div>
+                <div class="m-search">Search items</div>
+                <div class="m-grid">
+                  <div class="m-tile">
+                    <span class="m-n">Indomie carton</span
+                    ><span class="m-p">₦8,200</span
+                    ><span class="m-s">24 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Peak milk tin</span
+                    ><span class="m-p">₦1,850</span
+                    ><span class="m-s">61 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Rice 5kg</span
+                    ><span class="m-p">₦7,800</span
+                    ><span class="m-s">18 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Table water</span
+                    ><span class="m-p">₦300</span
+                    ><span class="m-s">120 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Sugar 1kg</span
+                    ><span class="m-p">₦1,600</span
+                    ><span class="m-s">35 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Veg oil 1L</span
+                    ><span class="m-p">₦2,900</span
+                    ><span class="m-s">42 in stock</span>
+                  </div>
+                </div>
+                <div class="m-cart">
+                  <span>3 items · ₦12,450</span><b>Charge</b>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="m-btns"><span class="a">Share</span><span class="b">Print</span></div>
+          <div class="float f2">
+            <span class="ic"
+              ><svg class="i"><use href="#i-wifi-off" /></svg></span
+            ><span><small>No network?</small><b>Keeps selling</b></span>
+          </div>
         </div>
-      </div></div>
-      <figcaption><h3>Invoices with your brand</h3><p>Share or print in seconds.</p></figcaption>
-    </figure>
+      </div>
 
-    <figure class="shot">
-      <div class="phone"><div class="scr">
-        <img class="real" src="assets/screens/debts.png" alt="Lissora Debts screen" onerror="this.remove()">
-        <div class="mi">
-          <div class="m-top"><b>Debts</b></div>
-          <div class="m-sum"><small>Owed to you</small><b>₦48,500</b></div>
-          <div class="debt"><span class="av" style="background:#DDF5E6;color:#0B6B45">AM</span><div>Aisha M.<small>Due 3 Dec</small></div><b>₦12,000</b></div>
-          <div class="debt"><span class="av" style="background:#FFF1CC;color:#9A5B00">KB</span><div>Kabiru B.<small>Due 8 Dec</small></div><b>₦6,500</b></div>
-          <div class="debt"><span class="av" style="background:#DCE8FD;color:#1E40AF">SA</span><div>Sadiya A.<small>Due 15 Dec</small></div><b>₦18,000</b></div>
-          <div class="debt"><span class="av" style="background:#FCE1EE;color:#9D174D">IY</span><div>Ibrahim Y.<small>Due 20 Dec</small></div><b>₦12,000</b></div>
-        </div>
-      </div></div>
-      <figcaption><h3>Debts, tracked</h3><p>Who owes what, and when.</p></figcaption>
-    </figure>
-
-    <figure class="shot">
-      <div class="phone"><div class="scr">
-        <img class="real" src="assets/screens/history.png" alt="Lissora Sales history" onerror="this.remove()">
-        <div class="mi">
-          <div class="m-top"><b>Sales history</b></div>
-          <div class="m-chips"><span>Today</span><span>Week</span><span class="on">12–20 Nov</span></div>
-          <div class="m-sum"><small>42 sales</small><b>₦186,400</b></div>
-          <div class="m-sale"><div><b>INV-0138</b><small>Cash · 4:12 pm</small></div><b>₦4,350</b></div>
-          <div class="m-sale"><div><b>INV-0137</b><small>Transfer · 3:40 pm</small></div><b>₦12,800</b></div>
-          <div class="m-sale"><div><b>INV-0136</b><small>Cash · 2:05 pm</small></div><b>₦2,100</b></div>
-          <div class="m-sale"><div><b>INV-0135</b><small>POS · 1:30 pm</small></div><b>₦9,600</b></div>
-          <div class="m-sale"><div><b>INV-0134</b><small>Cash · 12:48 pm</small></div><b>₦1,500</b></div>
-        </div>
-      </div></div>
-      <figcaption><h3>Find any sale by date</h3><p>Pick your own date range.</p></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- install -->
-<div class="band" id="install">
-  <div class="wrap">
-    <span class="eyebrow">Get started</span>
-    <h2 class="rv">Up and running in five minutes.</h2>
-    <p class="sub rv">The pilot is shared as a file, not through the Play Store yet, so Android asks for one extra permission.</p>
-    <div class="steps3">
-      <div class="step rv"><div class="n">01</div><h3>Download the file</h3><p>Tap “Download for Android” using your phone’s browser. The file is called lissora.apk.</p></div>
-      <div class="step rv"><div class="n">02</div><h3>Allow the install</h3><p>Open the file. If Android asks, allow your browser to install apps from this source. You can turn it off again afterwards.</p></div>
-      <div class="step rv"><div class="n">03</div><h3>Create your business</h3><p>Open Lissora, sign up, add a few items and make a test sale.</p></div>
-    </div>
-    <div class="cta-row"><a class="pill fresh" id="dl2" href="#install"><svg class="i"><use href="#i-down"/></svg>Download for Android</a></div>
-    <p class="warn">Android may warn that the app is from an unknown developer. That is normal for a pilot. Only install it from this page.</p>
-
-    <h3 style="margin-top:56px;font-size:22px;letter-spacing:-.015em">Your mission this week</h3>
-    <div class="try">
-      <span><svg class="i"><use href="#i-check"/></svg>Add your real items</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Send an invoice</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Sell on credit, then take a part payment</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Make a sale with data turned off</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Add a cashier</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Find last week’s sales by date range</span>
-    </div>
-  </div>
-</div>
-
-<!-- feedback -->
-<section id="feedback">
-  <div class="wrap fb-grid">
-    <div>
-      <span class="eyebrow">Your voice</span>
-      <h2 class="rv">Tell us what to fix first.</h2>
-      <p class="sub rv">This pilot exists to learn from real shops. Honest answers help most, including the bad ones. It takes two minutes.</p>
-      <div class="direct rv">
-        <a class="pill soft" href="mailto:inogrworks@gmail.com?subject=Lissora%20pilot%20feedback"><svg class="i"><use href="#i-mail"/></svg>inogrworks@gmail.com</a>
-        <a class="pill soft" id="wa" href="#feedback" hidden>Chat on WhatsApp</a>
+      <div class="loop" aria-hidden="true">
+        <div class="loop-t">Built for every kind of business</div>
+        <div class="track" id="track"></div>
       </div>
     </div>
 
-    <form id="fb" novalidate class="rv">
-      <div class="row">
-        <label class="f">Business name<input type="text" name="business" autocomplete="organization"></label>
-        <label class="f">Type of business
-          <select name="type">
-            <option value="">Choose one</option>
-            <option>Supermarket or provisions</option><option>Fashion and clothing</option><option>Pharmacy</option>
-            <option>Restaurant or cafe</option><option>Bakery</option><option>Salon or barbershop</option>
-            <option>Phones and electronics</option><option>Building materials</option><option>Auto parts</option>
-            <option>Fuel station</option><option>Hotel</option><option>Other</option>
-          </select>
-        </label>
-      </div>
-      <div>
-        <div class="legend">Overall, how was it? (1 = poor, 5 = excellent)</div>
-        <div class="chips">
-          <label><input type="radio" name="rating" value="1"><span>1</span></label>
-          <label><input type="radio" name="rating" value="2"><span>2</span></label>
-          <label><input type="radio" name="rating" value="3"><span>3</span></label>
-          <label><input type="radio" name="rating" value="4"><span>4</span></label>
-          <label><input type="radio" name="rating" value="5"><span>5</span></label>
+    <!-- features -->
+    <section id="features">
+      <div class="wrap">
+        <span class="eyebrow">What you get</span>
+        <h2 class="rv">Everything a busy shop needs, nothing it doesn’t.</h2>
+        <p class="sub rv">
+          Lissora does a few things and does them fast, so you can serve the
+          next customer instead of fighting the app.
+        </p>
+
+        <div class="bento">
+          <article class="tile dark s4 rv">
+            <div>
+              <h3>Fast point of sale</h3>
+              <p>
+                Tap an item to sell it. Your best sellers come first, so what
+                you sell most is always under your thumb.
+              </p>
+            </div>
+            <div class="viz mini-row">
+              <div class="mini">
+                <span class="rk">Top</span>Indomie<small>₦8,200</small>
+              </div>
+              <div class="mini">Peak milk<small>₦1,850</small></div>
+              <div class="mini">Rice 5kg<small>₦7,800</small></div>
+              <div class="mini">Table water<small>₦300</small></div>
+            </div>
+          </article>
+          <article class="tile s2 rv">
+            <div>
+              <h3>Live stock</h3>
+              <p>See what is running low before a customer asks.</p>
+            </div>
+            <div class="viz bar-row">
+              <div>
+                <div class="bl"><span>Rice 5kg</span><span>18 left</span></div>
+                <div class="track-b"><i style="width: 72%"></i></div>
+              </div>
+              <div>
+                <div class="bl"><span>Sugar 1kg</span><span>9 left</span></div>
+                <div class="track-b"><i style="width: 38%"></i></div>
+              </div>
+              <div>
+                <div class="bl"><span>Veg oil 1L</span><span>3 left</span></div>
+                <div class="track-b low"><i style="width: 12%"></i></div>
+              </div>
+            </div>
+          </article>
+          <article class="tile s2 rv">
+            <div>
+              <h3>Debts, under control</h3>
+              <p>Know who owes you, how much and since when.</p>
+            </div>
+            <div class="viz">
+              <div class="debt">
+                <span class="av" style="background: #ddf5e6; color: #0b6b45"
+                  >AM</span
+                >
+                <div>Aisha M.<small>Due 3 Dec</small></div>
+                <b>₦12,000</b>
+              </div>
+              <div class="debt">
+                <span class="av" style="background: #fff1cc; color: #9a5b00"
+                  >KB</span
+                >
+                <div>Kabiru B.<small>Due 8 Dec</small></div>
+                <b>₦6,500</b>
+              </div>
+            </div>
+          </article>
+          <article class="tile soft s2 rv">
+            <div>
+              <h3>Branded invoices</h3>
+              <p>Share a clean invoice with your logo as an image or PDF.</p>
+            </div>
+            <div class="viz">
+              <div class="rc">
+                <div class="hd">
+                  <img src="assets/lissora-symbol.png" alt="" />Mama Joy
+                  Provisions
+                </div>
+                <div class="ln">
+                  <span>Rice 5kg × 2</span><span>₦15,600</span>
+                </div>
+                <div class="ln">
+                  <span>Peak milk × 3</span><span>₦5,550</span>
+                </div>
+                <div class="tt"><span>Total</span><span>₦21,150</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="tile s2 rv">
+            <div>
+              <h3>Works offline</h3>
+              <p>
+                Keep selling without data. Everything syncs when you reconnect.
+              </p>
+            </div>
+            <div class="viz sync">
+              <span class="st off"
+                ><svg class="i"><use href="#i-wifi-off" /></svg>3 sales
+                waiting</span
+              ><span class="st ok"
+                ><svg class="i"><use href="#i-check" /></svg>Synced</span
+              >
+            </div>
+          </article>
+          <article class="tile deep s6 rv">
+            <div>
+              <h3>Cashier logins</h3>
+              <p>
+                Give each staff member their own login and decide what they can
+                do.
+              </p>
+            </div>
+            <div class="viz team">
+              <div class="mem">
+                <span class="av" style="background: #ddf5e6; color: #0b6b45"
+                  >AH</span
+                >
+                <div>Aisha<small>Can sell</small></div>
+              </div>
+              <div class="mem">
+                <span class="av" style="background: #dce8fd; color: #1e40af"
+                  >MU</span
+                >
+                <div>Musa<small>Can sell and edit items</small></div>
+              </div>
+              <div class="mem">
+                <span class="av" style="background: #ffe8d6; color: #c2410c"
+                  >HA</span
+                >
+                <div>Hauwa<small>Full access</small></div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-      <label class="f">What worked well?<textarea name="liked"></textarea></label>
-      <label class="f">What was confusing, slow or missing?<textarea name="improve"></textarea></label>
-      <label class="f">Name and phone or WhatsApp number, if we may follow up (optional)<input type="text" name="contact" autocomplete="tel"></label>
-      <div>
-        <button class="pill solid" type="submit" id="send">Send feedback</button>
-        <p id="status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-  </div>
-</section>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <img src="assets/lissora-logo.png" alt="Lissora">
-        <p>Point of sale and shop management for small businesses. Pilot version.</p>
+    <!-- screenshots -->
+    <section class="shots" id="screens">
+      <div class="wrap rail-head">
+        <div>
+          <span class="eyebrow">Take a look</span>
+          <h2 class="rv">See it before you install it.</h2>
+        </div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Previous screens">
+            <svg class="i"><use href="#i-left" /></svg>
+          </button>
+          <button type="button" id="next" aria-label="Next screens">
+            <svg class="i"><use href="#i-right" /></svg>
+          </button>
+        </div>
       </div>
-      <div class="flinks"><b>Explore</b><a href="#features">Features</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#feedback">Feedback</a></div>
-      <div class="flinks"><b>Legal</b><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete your account</a></div>
-      <div class="flinks"><b>Contact</b><a href="mailto:inogrworks@gmail.com">inogrworks@gmail.com</a></div>
+
+      <!-- To use real screenshots: save phone screenshots as assets/screens/sell.png, stock.png, invoice.png, debts.png, history.png. They replace the drawings automatically. -->
+      <div class="rail" id="rail" tabindex="0" aria-label="App screenshots">
+        <figure class="shot">
+          <div class="phone">
+            <div class="scr">
+              <img
+                class="real"
+                src="assets/screens/sell.png"
+                alt="Lissora Sell screen"
+                onerror="this.remove()"
+              />
+              <div class="mi">
+                <div class="m-top">
+                  <b>Sell</b><span class="m-chip">● Online</span>
+                </div>
+                <div class="m-search">Search items</div>
+                <div class="m-grid">
+                  <div class="m-tile">
+                    <span class="m-n">Indomie carton</span
+                    ><span class="m-p">₦8,200</span
+                    ><span class="m-s">24 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Peak milk tin</span
+                    ><span class="m-p">₦1,850</span
+                    ><span class="m-s">61 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Rice 5kg</span
+                    ><span class="m-p">₦7,800</span
+                    ><span class="m-s">18 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Table water</span
+                    ><span class="m-p">₦300</span
+                    ><span class="m-s">120 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Sugar 1kg</span
+                    ><span class="m-p">₦1,600</span
+                    ><span class="m-s">35 in stock</span>
+                  </div>
+                  <div class="m-tile">
+                    <span class="m-n">Veg oil 1L</span
+                    ><span class="m-p">₦2,900</span
+                    ><span class="m-s">42 in stock</span>
+                  </div>
+                </div>
+                <div class="m-cart">
+                  <span>3 items · ₦12,450</span><b>Charge</b>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Sell in two taps</h3>
+            <p>Best sellers first.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone">
+            <div class="scr">
+              <img
+                class="real"
+                src="assets/screens/stock.png"
+                alt="Lissora Stock screen"
+                onerror="this.remove()"
+              />
+              <div class="mi">
+                <div class="m-top">
+                  <b>Stock</b><span class="m-chip">3 low</span>
+                </div>
+                <div class="m-search">Search items</div>
+                <div class="m-row">
+                  <div class="l"><span>Rice 5kg</span><span>18 left</span></div>
+                  <div class="track-b"><i style="width: 72%"></i></div>
+                </div>
+                <div class="m-row">
+                  <div class="l"><span>Sugar 1kg</span><span>9 left</span></div>
+                  <div class="track-b"><i style="width: 38%"></i></div>
+                </div>
+                <div class="m-row">
+                  <div class="l">
+                    <span>Veg oil 1L</span><span>3 left</span>
+                  </div>
+                  <div class="track-b low"><i style="width: 12%"></i></div>
+                </div>
+                <div class="m-row">
+                  <div class="l">
+                    <span>Peak milk tin</span><span>61 left</span>
+                  </div>
+                  <div class="track-b"><i style="width: 90%"></i></div>
+                </div>
+                <div class="m-row">
+                  <div class="l">
+                    <span>Table water</span><span>120 left</span>
+                  </div>
+                  <div class="track-b"><i style="width: 100%"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Stock you can trust</h3>
+            <p>Low items stand out.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone">
+            <div class="scr">
+              <img
+                class="real"
+                src="assets/screens/invoice.png"
+                alt="Lissora invoice"
+                onerror="this.remove()"
+              />
+              <div class="mi">
+                <div class="m-top">
+                  <b>Invoice</b><span class="m-chip">Paid · Cash</span>
+                </div>
+                <div class="rc">
+                  <div class="hd">
+                    <img src="assets/lissora-symbol.png" alt="" />Mama Joy
+                    Provisions
+                  </div>
+                  <div class="ln">
+                    <span>INV-0142</span><span>29 Nov 2026</span>
+                  </div>
+                  <div class="ln">
+                    <span>Rice 5kg × 2</span><span>₦15,600</span>
+                  </div>
+                  <div class="ln">
+                    <span>Peak milk × 3</span><span>₦5,550</span>
+                  </div>
+                  <div class="ln">
+                    <span>Table water × 4</span><span>₦1,200</span>
+                  </div>
+                  <div class="tt"><span>Total</span><span>₦22,350</span></div>
+                </div>
+                <div class="m-btns">
+                  <span class="a">Share</span><span class="b">Print</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Invoices with your brand</h3>
+            <p>Share or print in seconds.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone">
+            <div class="scr">
+              <img
+                class="real"
+                src="assets/screens/debts.png"
+                alt="Lissora Debts screen"
+                onerror="this.remove()"
+              />
+              <div class="mi">
+                <div class="m-top"><b>Debts</b></div>
+                <div class="m-sum">
+                  <small>Owed to you</small><b>₦48,500</b>
+                </div>
+                <div class="debt">
+                  <span class="av" style="background: #ddf5e6; color: #0b6b45"
+                    >AM</span
+                  >
+                  <div>Aisha M.<small>Due 3 Dec</small></div>
+                  <b>₦12,000</b>
+                </div>
+                <div class="debt">
+                  <span class="av" style="background: #fff1cc; color: #9a5b00"
+                    >KB</span
+                  >
+                  <div>Kabiru B.<small>Due 8 Dec</small></div>
+                  <b>₦6,500</b>
+                </div>
+                <div class="debt">
+                  <span class="av" style="background: #dce8fd; color: #1e40af"
+                    >SA</span
+                  >
+                  <div>Sadiya A.<small>Due 15 Dec</small></div>
+                  <b>₦18,000</b>
+                </div>
+                <div class="debt">
+                  <span class="av" style="background: #fce1ee; color: #9d174d"
+                    >IY</span
+                  >
+                  <div>Ibrahim Y.<small>Due 20 Dec</small></div>
+                  <b>₦12,000</b>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Debts, tracked</h3>
+            <p>Who owes what, and when.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="phone">
+            <div class="scr">
+              <img
+                class="real"
+                src="assets/screens/history.png"
+                alt="Lissora Sales history"
+                onerror="this.remove()"
+              />
+              <div class="mi">
+                <div class="m-top"><b>Sales history</b></div>
+                <div class="m-chips">
+                  <span>Today</span><span>Week</span
+                  ><span class="on">12–20 Nov</span>
+                </div>
+                <div class="m-sum"><small>42 sales</small><b>₦186,400</b></div>
+                <div class="m-sale">
+                  <div><b>INV-0138</b><small>Cash · 4:12 pm</small></div>
+                  <b>₦4,350</b>
+                </div>
+                <div class="m-sale">
+                  <div><b>INV-0137</b><small>Transfer · 3:40 pm</small></div>
+                  <b>₦12,800</b>
+                </div>
+                <div class="m-sale">
+                  <div><b>INV-0136</b><small>Cash · 2:05 pm</small></div>
+                  <b>₦2,100</b>
+                </div>
+                <div class="m-sale">
+                  <div><b>INV-0135</b><small>POS · 1:30 pm</small></div>
+                  <b>₦9,600</b>
+                </div>
+                <div class="m-sale">
+                  <div><b>INV-0134</b><small>Cash · 12:48 pm</small></div>
+                  <b>₦1,500</b>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Find any sale by date</h3>
+            <p>Pick your own date range.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- install -->
+    <div class="band" id="install">
+      <div class="wrap">
+        <span class="eyebrow">Get started</span>
+        <h2 class="rv">Up and running in five minutes.</h2>
+        <p class="sub rv">
+          The pilot is shared as a file, not through the Play Store yet, so
+          Android asks for one extra permission.
+        </p>
+        <div class="steps3">
+          <div class="step rv">
+            <div class="n">01</div>
+            <h3>Download the file</h3>
+            <p>
+              Tap “Download for Android” using your phone’s browser. The file is
+              called lissora.apk.
+            </p>
+          </div>
+          <div class="step rv">
+            <div class="n">02</div>
+            <h3>Allow the install</h3>
+            <p>
+              Open the file. If Android asks, allow your browser to install apps
+              from this source. You can turn it off again afterwards.
+            </p>
+          </div>
+          <div class="step rv">
+            <div class="n">03</div>
+            <h3>Create your business</h3>
+            <p>Open Lissora, sign up, add a few items and make a test sale.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="pill fresh" id="dl2" href="#install"
+            ><svg class="i"><use href="#i-down" /></svg>Download for Android</a
+          >
+        </div>
+        <p class="warn">
+          Android may warn that the app is from an unknown developer. That is
+          normal for a pilot. Only install it from this page.
+        </p>
+
+        <h3 style="margin-top: 56px; font-size: 22px; letter-spacing: -0.015em">
+          Your mission this week
+        </h3>
+        <div class="try">
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Add your real
+            items</span
+          >
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Send an invoice</span
+          >
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Sell on credit, then
+            take a part payment</span
+          >
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Make a sale with data
+            turned off</span
+          >
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Add a cashier</span
+          >
+          <span
+            ><svg class="i"><use href="#i-check" /></svg>Find last week’s sales
+            by date range</span
+          >
+        </div>
+      </div>
     </div>
-    <p class="copy">© 2026 InoGr Technologies. All rights reserved.</p>
-  </div>
-</footer>
 
-<script>
-  document.documentElement.classList.add("js");
+    <!-- feedback -->
+    <section id="feedback">
+      <div class="wrap fb-grid">
+        <div>
+          <span class="eyebrow">Your voice</span>
+          <h2 class="rv">Tell us what to fix first.</h2>
+          <p class="sub rv">
+            This pilot exists to learn from real shops. Honest answers help
+            most, including the bad ones. It takes two minutes.
+          </p>
+          <div class="direct rv">
+            <a
+              class="pill soft"
+              href="mailto:inogrworks@gmail.com?subject=Lissora%20pilot%20feedback"
+              ><svg class="i"><use href="#i-mail" /></svg
+              >inogrworks@gmail.com</a
+            >
+            <a class="pill soft" id="wa" href="#feedback" hidden
+              >Chat on WhatsApp</a
+            >
+          </div>
+        </div>
 
-  // ------------------------------------------------------------------
-  // SET THESE BEFORE PUBLISHING (see GITHUB-PAGES.md)
-  // ------------------------------------------------------------------
-  const CONFIG = {
-    apkUrl: "https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest/download/lissora.apk",
-    version: "2.0.0",
-    formEndpoint: "",   // optional: a Formspree address, e.g. https://formspree.io/f/xxxxxxxx (feedback then arrives in your inbox)
-    whatsapp: "",       // optional: digits only with country code, e.g. 2348012345678
-    email: "inogrworks@gmail.com"   // used when no formEndpoint is set: opens the person's email app with the feedback filled in
-  };
+        <form id="fb" novalidate class="rv">
+          <div class="row">
+            <label class="f"
+              >Business name<input
+                type="text"
+                name="business"
+                autocomplete="organization"
+            /></label>
+            <label class="f"
+              >Type of business
+              <select name="type">
+                <option value="">Choose one</option>
+                <option>Supermarket or provisions</option>
+                <option>Fashion and clothing</option>
+                <option>Pharmacy</option>
+                <option>Restaurant or cafe</option>
+                <option>Bakery</option>
+                <option>Salon or barbershop</option>
+                <option>Phones and electronics</option>
+                <option>Building materials</option>
+                <option>Auto parts</option>
+                <option>Fuel station</option>
+                <option>Hotel</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <div class="legend">
+              Overall, how was it? (1 = poor, 5 = excellent)
+            </div>
+            <div class="chips">
+              <label
+                ><input type="radio" name="rating" value="1" /><span
+                  >1</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="rating" value="2" /><span
+                  >2</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="rating" value="3" /><span
+                  >3</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="rating" value="4" /><span
+                  >4</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="rating" value="5" /><span
+                  >5</span
+                ></label
+              >
+            </div>
+          </div>
+          <label class="f"
+            >What worked well?<textarea name="liked"></textarea>
+          </label>
+          <label class="f"
+            >What was confusing, slow or missing?<textarea
+              name="improve"
+            ></textarea>
+          </label>
+          <label class="f"
+            >Name and phone or WhatsApp number, if we may follow up
+            (optional)<input type="text" name="contact" autocomplete="tel"
+          /></label>
+          <div>
+            <button class="pill solid" type="submit" id="send">
+              Send feedback
+            </button>
+            <p id="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
 
-  // ---- download buttons
-  const ready = !CONFIG.apkUrl.includes("YOUR-");
-  [["dl0", "Get the app"], ["dl", "Download for Android"], ["dl2", "Download for Android"]].forEach(([id]) => {
-    const a = document.getElementById(id);
-    if (!a) return;
-    if (ready) { a.href = CONFIG.apkUrl; a.setAttribute("download", "lissora.apk"); }
-    else if (id !== "dl0") { a.setAttribute("aria-disabled", "true"); a.lastChild.textContent = "Download link coming soon"; }
-  });
-  if (ready) document.getElementById("ver").textContent = "Version " + CONFIG.version + " · Android only for now · free to try";
-  if (CONFIG.whatsapp) { const w = document.getElementById("wa"); w.hidden = false; w.href = "https://wa.me/" + CONFIG.whatsapp; w.target = "_blank"; w.rel = "noopener"; }
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="assets/lissora-logo.png" alt="Lissora" />
+            <p>
+              Point of sale and shop management for small businesses. Pilot
+              version.
+            </p>
+          </div>
+          <div class="flinks">
+            <b>Explore</b><a href="#features">Features</a
+            ><a href="#screens">Screens</a><a href="#install">Install</a
+            ><a href="#feedback">Feedback</a>
+          </div>
+          <div class="flinks">
+            <b>Legal</b><a href="privacy.html">Privacy Policy</a
+            ><a href="terms.html">Terms of Use</a
+            ><a href="delete-account.html">Delete your account</a>
+          </div>
+          <div class="flinks">
+            <b>Contact</b
+            ><a href="mailto:inogrworks@gmail.com">inogrworks@gmail.com</a>
+          </div>
+        </div>
+        <p class="copy">© 2026 InoGr Technologies. All rights reserved.</p>
+      </div>
+    </footer>
 
-  // ---- business loop (left to right)
-  const BIZ = [["🛒","Supermarket","#2F9E5F"],["💊","Pharmacy","#14A39A"],["👗","Fashion","#E0457F"],["🍲","Restaurant","#F28A3A"],
-    ["✂️","Salon","#8E6BE8"],["📱","Phones","#3B7BEA"],["🥐","Bakery","#E8A91C"],["🧱","Building materials","#64748B"],
-    ["🚗","Auto parts","#E24B4B"],["☕","Cafe","#9A6A2F"],["⛽","Fuel station","#1FA6C4"],["🏨","Hotel","#C9A227"]];
-  const set = BIZ.map(([e, n, c]) => `<div class="biz"><i style="background:${c}">${e}</i>${n}</div>`).join("");
-  document.getElementById("track").innerHTML = `<div>${set}</div><div>${set}</div>`;
+    <script>
+      document.documentElement.classList.add("js");
 
-  // ---- header: solid after the hero starts to scroll, active quick link
-  const bar = document.getElementById("bar");
-  const onScroll = () => bar.classList.toggle("solid", window.scrollY > 24);
-  onScroll(); addEventListener("scroll", onScroll, { passive: true });
-  const links = [...document.querySelectorAll(".ql a")];
-  const spy = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.dataset.s === e.target.id));
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  ["features", "screens", "install", "feedback"].forEach((id) => spy.observe(document.getElementById(id)));
-  addEventListener("scroll", () => { if (scrollY < 200) links.forEach((a) => a.classList.remove("on")); }, { passive: true });
+      // ------------------------------------------------------------------
+      // SET THESE BEFORE PUBLISHING (see GITHUB-PAGES.md)
+      // ------------------------------------------------------------------
+      const CONFIG = {
+        apkUrl:
+          "https://github.com/abdulsahabi/YOUR-REPO/releases/latest/download/lissora.apk",
+        version: "2.0.0",
+        formEndpoint: "", // optional: a Formspree address, e.g. https://formspree.io/f/xxxxxxxx (feedback then arrives in your inbox)
+        whatsapp: "", // optional: digits only with country code, e.g. 2348012345678
+        email: "inogrworks@gmail.com", // used when no formEndpoint is set: opens the person's email app with the feedback filled in
+      };
 
-  // ---- screenshot rail arrows
-  const rail = document.getElementById("rail");
-  const step = () => 264 * (innerWidth < 700 ? 1 : 2);
-  document.getElementById("prev").onclick = () => rail.scrollBy({ left: -step(), behavior: "smooth" });
-  document.getElementById("next").onclick = () => rail.scrollBy({ left: step(), behavior: "smooth" });
+      // ---- download buttons
+      const ready = !CONFIG.apkUrl.includes("YOUR-");
+      [
+        ["dl0", "Get the app"],
+        ["dl", "Download for Android"],
+        ["dl2", "Download for Android"],
+      ].forEach(([id]) => {
+        const a = document.getElementById(id);
+        if (!a) return;
+        if (ready) {
+          a.href = CONFIG.apkUrl;
+          a.setAttribute("download", "lissora.apk");
+        } else if (id !== "dl0") {
+          a.setAttribute("aria-disabled", "true");
+          a.lastChild.textContent = "Download link coming soon";
+        }
+      });
+      if (ready)
+        document.getElementById("ver").textContent =
+          "Version " + CONFIG.version + " · Android only for now · free to try";
+      if (CONFIG.whatsapp) {
+        const w = document.getElementById("wa");
+        w.hidden = false;
+        w.href = "https://wa.me/" + CONFIG.whatsapp;
+        w.target = "_blank";
+        w.rel = "noopener";
+      }
 
-  // ---- reveal on scroll
-  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".rv").forEach((el) => rv.observe(el));
+      // ---- Analytics: count download clicks (only when the real link is set)
+      ["dl0", "dl", "dl2"].forEach((id) => {
+        const a = document.getElementById(id);
+        if (a && ready)
+          a.addEventListener("click", () => {
+            if (window.gtag)
+              gtag("event", "apk_download", {
+                button: id,
+                version: CONFIG.version,
+              });
+          });
+      });
 
-  // ---- feedback
-  const form = document.getElementById("fb");
-  const status = document.getElementById("status");
-  const say = (t, cls) => { status.textContent = t; status.className = cls || ""; };
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(form).entries());
-    if (!d.rating && !d.liked && !d.improve) return say("Please add a rating or a few words first.", "err");
-    const text = ["Lissora pilot feedback", "Business: " + (d.business || "-"), "Type: " + (d.type || "-"), "Rating: " + (d.rating || "-") + "/5",
-      "Worked well: " + (d.liked || "-"), "Confusing, slow or missing: " + (d.improve || "-"), "Contact: " + (d.contact || "-")].join("\n");
-    if (CONFIG.formEndpoint) {
-      const btn = document.getElementById("send"); btn.disabled = true; say("Sending…");
-      try {
-        const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...d, message: text }) });
-        if (!r.ok) throw new Error("bad status");
-        form.reset(); say("Thank you! Your feedback has been sent.", "ok");
-      } catch { say("Could not send. Please check your connection and try again.", "err"); }
-      btn.disabled = false;
-    } else if (CONFIG.whatsapp) {
-      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      say("WhatsApp is opening. Press send there to finish.", "ok");
-    } else {
-      location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Lissora pilot feedback") + "&body=" + encodeURIComponent(text);
-      say("Your email app is opening. Press send there to finish.", "ok");
-    }
-  });
-</script>
-</body>
+      // ---- business loop (left to right)
+      const BIZ = [
+        ["🛒", "Supermarket", "#2F9E5F"],
+        ["💊", "Pharmacy", "#14A39A"],
+        ["👗", "Fashion", "#E0457F"],
+        ["🍲", "Restaurant", "#F28A3A"],
+        ["✂️", "Salon", "#8E6BE8"],
+        ["📱", "Phones", "#3B7BEA"],
+        ["🥐", "Bakery", "#E8A91C"],
+        ["🧱", "Building materials", "#64748B"],
+        ["🚗", "Auto parts", "#E24B4B"],
+        ["☕", "Cafe", "#9A6A2F"],
+        ["⛽", "Fuel station", "#1FA6C4"],
+        ["🏨", "Hotel", "#C9A227"],
+      ];
+      const set = BIZ.map(
+        ([e, n, c]) =>
+          `<div class="biz"><i style="background:${c}">${e}</i>${n}</div>`,
+      ).join("");
+      document.getElementById("track").innerHTML =
+        `<div>${set}</div><div>${set}</div>`;
+
+      // ---- header: solid after the hero starts to scroll, active quick link
+      const bar = document.getElementById("bar");
+      const onScroll = () => bar.classList.toggle("solid", window.scrollY > 24);
+      onScroll();
+      addEventListener("scroll", onScroll, { passive: true });
+      const links = [...document.querySelectorAll(".ql a")];
+      const spy = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              links.forEach((a) =>
+                a.classList.toggle("on", a.dataset.s === e.target.id),
+              );
+          }),
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      ["features", "screens", "install", "feedback"].forEach((id) =>
+        spy.observe(document.getElementById(id)),
+      );
+      addEventListener(
+        "scroll",
+        () => {
+          if (scrollY < 200) links.forEach((a) => a.classList.remove("on"));
+        },
+        { passive: true },
+      );
+
+      // ---- screenshot rail arrows
+      const rail = document.getElementById("rail");
+      const step = () => 264 * (innerWidth < 700 ? 1 : 2);
+      document.getElementById("prev").onclick = () =>
+        rail.scrollBy({ left: -step(), behavior: "smooth" });
+      document.getElementById("next").onclick = () =>
+        rail.scrollBy({ left: step(), behavior: "smooth" });
+
+      // ---- reveal on scroll
+      const rv = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              rv.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".rv").forEach((el) => rv.observe(el));
+
+      // ---- feedback
+      const form = document.getElementById("fb");
+      const status = document.getElementById("status");
+      const say = (t, cls) => {
+        status.textContent = t;
+        status.className = cls || "";
+      };
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(form).entries());
+        if (!d.rating && !d.liked && !d.improve)
+          return say("Please add a rating or a few words first.", "err");
+        const text = [
+          "Lissora pilot feedback",
+          "Business: " + (d.business || "-"),
+          "Type: " + (d.type || "-"),
+          "Rating: " + (d.rating || "-") + "/5",
+          "Worked well: " + (d.liked || "-"),
+          "Confusing, slow or missing: " + (d.improve || "-"),
+          "Contact: " + (d.contact || "-"),
+        ].join("\n");
+        if (CONFIG.formEndpoint) {
+          const btn = document.getElementById("send");
+          btn.disabled = true;
+          say("Sending…");
+          try {
+            const r = await fetch(CONFIG.formEndpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({ ...d, message: text }),
+            });
+            if (!r.ok) throw new Error("bad status");
+            form.reset();
+            say("Thank you! Your feedback has been sent.", "ok");
+          } catch {
+            say(
+              "Could not send. Please check your connection and try again.",
+              "err",
+            );
+          }
+          btn.disabled = false;
+        } else if (CONFIG.whatsapp) {
+          window.open(
+            "https://wa.me/" +
+              CONFIG.whatsapp +
+              "?text=" +
+              encodeURIComponent(text),
+            "_blank",
+            "noopener",
+          );
+          say("WhatsApp is opening. Press send there to finish.", "ok");
+        } else {
+          location.href =
+            "mailto:" +
+            CONFIG.email +
+            "?subject=" +
+            encodeURIComponent("Lissora pilot feedback") +
+            "&body=" +
+            encodeURIComponent(text);
+          say("Your email app is opening. Press send there to finish.", "ok");
+        }
+      });
+    </script>
+  </body>
 </html>

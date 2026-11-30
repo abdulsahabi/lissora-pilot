@@ -72,3 +72,25 @@ The "Screens" section shows drawn previews. To show real screenshots instead, sa
     sell.png   stock.png   invoice.png   debts.png   history.png
 
 Each one replaces its drawing automatically. Anything you leave out keeps showing the drawing. No code change needed.
+
+## SEO, Google Search Console and Analytics
+
+Already in the site:
+
+- Google Search Console verification tag (in the `<head>` of `index.html`)
+- Google Analytics 4, measurement ID `G-R19Q25LB3D` (on every page), plus an `apk_download` event when someone taps a download button
+- Page titles, descriptions, canonical links, Open Graph and Twitter cards, and JSON-LD structured data
+- `robots.txt`, `sitemap.xml`, `site.webmanifest` and a share image at `assets/og-image.png`
+
+Before you publish, replace `https://YOUR-USERNAME.github.io/lissora-pilot` with your real site address in every file
+(VS Code: Ctrl+Shift+H, "Replace in Files"). It appears in `index.html`, `privacy.html`, `terms.html`,
+`delete-account.html`, `robots.txt` and `sitemap.xml`.
+
+After it is live:
+
+1. In Search Console, open your property and click Verify (the tag is already on the home page).
+2. Sitemaps > add `sitemap.xml` > Submit.
+3. URL inspection > paste the home page address > Request indexing.
+4. In Analytics, Realtime should show your own visit within a minute.
+
+Update the `lastmod` dates in `sitemap.xml` whenever you change a page.
