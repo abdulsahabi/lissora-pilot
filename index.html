@@ -124,6 +124,10 @@
       gtag("js", new Date());
       gtag("config", "G-R19Q25LB3D");
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/brand.css">
     <style>
       :root {
         --bg: #f5f7f5;
@@ -422,8 +426,11 @@
         padding: 10px 0 0;
         min-height: 520px;
       }
-      .stage .phone {
+      .hero-shot {
+        width: 270px;
+        height: auto;
         transform: rotate(5deg) translateY(36px);
+        filter: drop-shadow(0 34px 40px rgba(3, 20, 13, 0.32));
       }
       .float {
         position: absolute;
@@ -825,234 +832,6 @@
         font-size: 12px;
       }
 
-      /* phones (screenshots) */
-      .phone {
-        width: 240px;
-        flex: none;
-        background: #0b1411;
-        border-radius: 40px;
-        padding: 9px;
-        position: relative;
-        box-shadow: 0 34px 70px -28px rgba(3, 20, 13, 0.55);
-      }
-      .phone::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 16px;
-        transform: translateX(-50%);
-        width: 60px;
-        height: 16px;
-        border-radius: 99px;
-        background: #040806;
-        z-index: 3;
-      }
-      .scr {
-        height: 468px;
-        background: var(--bg);
-        border-radius: 32px;
-        overflow: hidden;
-        position: relative;
-        color: var(--ink);
-        font-size: 10.5px;
-        line-height: 1.35;
-        text-align: left;
-      }
-      .scr > img.real {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        z-index: 2;
-      }
-      .mi {
-        padding: 36px 12px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        height: 100%;
-      }
-      .m-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .m-top b {
-        font-size: 16px;
-        letter-spacing: -0.01em;
-      }
-      .m-chip {
-        background: var(--soft);
-        color: var(--brand);
-        border-radius: 99px;
-        padding: 3px 9px;
-        font-weight: 700;
-        font-size: 9.5px;
-      }
-      .m-search {
-        background: #fff;
-        border-radius: 99px;
-        padding: 8px 12px;
-        color: var(--mute);
-      }
-      .m-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 7px;
-      }
-      .m-tile {
-        background: #fff;
-        border-radius: 16px;
-        padding: 9px;
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-      .m-n {
-        font-weight: 700;
-        font-size: 10.5px;
-      }
-      .m-p {
-        color: var(--brand);
-        font-weight: 800;
-        font-size: 12.5px;
-      }
-      .m-s {
-        color: var(--mute);
-        font-size: 9px;
-      }
-      .m-cart {
-        margin-top: auto;
-        background: var(--brand);
-        color: #fff;
-        border-radius: 99px;
-        padding: 8px 8px 8px 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-weight: 600;
-      }
-      .m-cart b {
-        background: #fff;
-        color: var(--brand);
-        border-radius: 99px;
-        padding: 6px 13px;
-      }
-      .m-row {
-        background: #fff;
-        border-radius: 16px;
-        padding: 10px;
-        display: grid;
-        gap: 6px;
-      }
-      .m-row .l {
-        display: flex;
-        justify-content: space-between;
-        font-weight: 700;
-      }
-      .m-row .l span:last-child {
-        color: var(--mute);
-        font-weight: 500;
-      }
-      .m-sum {
-        background: var(--brand);
-        color: #fff;
-        border-radius: 20px;
-        padding: 12px 14px;
-      }
-      .m-sum small {
-        opacity: 0.8;
-        display: block;
-      }
-      .m-sum b {
-        font-size: 21px;
-        letter-spacing: -0.02em;
-      }
-      .m-chips {
-        display: flex;
-        gap: 5px;
-        flex-wrap: nowrap;
-        overflow: hidden;
-      }
-      .m-chips span {
-        background: #fff;
-        border-radius: 99px;
-        padding: 5px 9px;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-      .m-chips span.on {
-        background: var(--brand);
-        color: #fff;
-      }
-      .m-sale {
-        background: #fff;
-        border-radius: 14px;
-        padding: 9px 11px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .m-sale small {
-        color: var(--mute);
-        display: block;
-      }
-      .m-sale b {
-        font-size: 11.5px;
-      }
-      .m-btns {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 7px;
-        margin-top: auto;
-      }
-      .m-btns span {
-        text-align: center;
-        padding: 9px;
-        border-radius: 99px;
-        font-weight: 700;
-      }
-      .m-btns .a {
-        background: var(--brand);
-        color: #fff;
-      }
-      .m-btns .b {
-        background: var(--soft);
-        color: var(--brand);
-      }
-      .scr .rc {
-        margin: 4px 0 0;
-        font-size: 10px;
-        padding: 12px 12px 30px;
-      }
-      .scr .rc .hd img {
-        width: 22px;
-        height: 22px;
-      }
-
-      .scr .debt {
-        margin-top: 0;
-        padding: 8px 10px 8px 8px;
-        gap: 8px;
-        flex: none;
-      }
-      .scr .debt div {
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .scr .debt small {
-        font-size: 9.5px;
-      }
-      .scr .debt b {
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .scr .av {
-        width: 28px;
-        height: 28px;
-        font-size: 10.5px;
-      }
       .rail-head {
         display: flex;
         align-items: flex-end;
@@ -1102,12 +881,6 @@
         flex: none;
         width: 240px;
       }
-      .shot .phone {
-        transition: transform 0.35s;
-      }
-      .shot:hover .phone {
-        transform: translateY(-8px);
-      }
       .shot h3 {
         font-size: 16px;
         margin-top: 20px;
@@ -1121,6 +894,61 @@
       .shots {
         background: linear-gradient(180deg, var(--soft), var(--bg));
       }
+
+      /* screenshot tabs (framed images) */
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .tab {
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 20px;
+        border-radius: 99px;
+        background: #fff;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: background 0.2s, color 0.2s;
+      }
+      .tab span {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--soft);
+        color: var(--mute);
+      }
+      .tab:hover {
+        background: var(--soft);
+      }
+      .tab.on {
+        background: var(--brand);
+        color: #fff;
+      }
+      .tab.on span {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+      .rail[hidden] {
+        display: none;
+      }
+      .shot img {
+        display: block;
+        width: 240px;
+        height: auto;
+        filter: drop-shadow(0 30px 34px rgba(3, 20, 13, 0.28));
+        transition: transform 0.35s;
+      }
+      .shot:hover img {
+        transform: translateY(-8px);
+      }
+
 
       /* install band */
       .band {
@@ -1398,7 +1226,8 @@
           right: 4px;
           bottom: 6px;
         }
-        .stage .phone {
+        .hero-shot {
+          width: 230px;
           transform: rotate(3deg);
         }
         .bento {
@@ -1427,6 +1256,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="assets/site.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -1525,55 +1355,18 @@
         </div>
 
         <div class="stage rv">
+          <img
+            class="hero-shot"
+            src="assets/screens/sell.webp"
+            width="520"
+            height="1126"
+            alt="Lissora Sell screen"
+            fetchpriority="high"
+            decoding="async"
+          />
           <div class="float f1">
-            <span class="ic"
-              ><svg class="i"><use href="#i-trend" /></svg></span
-            ><span><small>Sold today</small><b>₦48,500</b></span>
-          </div>
-          <div class="phone">
-            <div class="scr">
-              <div class="mi">
-                <div class="m-top">
-                  <b>Sell</b><span class="m-chip">● Online</span>
-                </div>
-                <div class="m-search">Search items</div>
-                <div class="m-grid">
-                  <div class="m-tile">
-                    <span class="m-n">Indomie carton</span
-                    ><span class="m-p">₦8,200</span
-                    ><span class="m-s">24 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Peak milk tin</span
-                    ><span class="m-p">₦1,850</span
-                    ><span class="m-s">61 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Rice 5kg</span
-                    ><span class="m-p">₦7,800</span
-                    ><span class="m-s">18 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Table water</span
-                    ><span class="m-p">₦300</span
-                    ><span class="m-s">120 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Sugar 1kg</span
-                    ><span class="m-p">₦1,600</span
-                    ><span class="m-s">35 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Veg oil 1L</span
-                    ><span class="m-p">₦2,900</span
-                    ><span class="m-s">42 in stock</span>
-                  </div>
-                </div>
-                <div class="m-cart">
-                  <span>3 items · ₦12,450</span><b>Charge</b>
-                </div>
-              </div>
-            </div>
+            <span class="ic"><svg class="i"><use href="#i-trend" /></svg></span
+            ><span><small>Today’s sales</small><b>₦148,300</b></span>
           </div>
           <div class="float f2">
             <span class="ic"
@@ -1746,252 +1539,158 @@
         </div>
       </div>
 
-      <!-- To use real screenshots: save phone screenshots as assets/screens/sell.png, stock.png, invoice.png, debts.png, history.png. They replace the drawings automatically. -->
-      <div class="rail" id="rail" tabindex="0" aria-label="App screenshots">
+      <div class="wrap"><div class="tabs" role="tablist" aria-label="Screenshot categories"><button type="button" class="tab on" role="tab" id="tab-sell" aria-controls="panel-sell" aria-selected="true" data-p="sell">Sell and get paid<span>6</span></button><button type="button" class="tab" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" data-p="stock">Stock and debts<span>6</span></button><button type="button" class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" data-p="setup">Set up and manage<span>9</span></button></div></div>
+
+      <div class="rail panel on" id="panel-sell" role="tabpanel" aria-labelledby="tab-sell" tabindex="0" aria-label="Sell and get paid screenshots">
         <figure class="shot">
-          <div class="phone">
-            <div class="scr">
-              <img
-                class="real"
-                src="assets/screens/sell.png"
-                alt="Lissora Sell screen"
-                onerror="this.remove()"
-              />
-              <div class="mi">
-                <div class="m-top">
-                  <b>Sell</b><span class="m-chip">● Online</span>
-                </div>
-                <div class="m-search">Search items</div>
-                <div class="m-grid">
-                  <div class="m-tile">
-                    <span class="m-n">Indomie carton</span
-                    ><span class="m-p">₦8,200</span
-                    ><span class="m-s">24 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Peak milk tin</span
-                    ><span class="m-p">₦1,850</span
-                    ><span class="m-s">61 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Rice 5kg</span
-                    ><span class="m-p">₦7,800</span
-                    ><span class="m-s">18 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Table water</span
-                    ><span class="m-p">₦300</span
-                    ><span class="m-s">120 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Sugar 1kg</span
-                    ><span class="m-p">₦1,600</span
-                    ><span class="m-s">35 in stock</span>
-                  </div>
-                  <div class="m-tile">
-                    <span class="m-n">Veg oil 1L</span
-                    ><span class="m-p">₦2,900</span
-                    ><span class="m-s">42 in stock</span>
-                  </div>
-                </div>
-                <div class="m-cart">
-                  <span>3 items · ₦12,450</span><b>Charge</b>
-                </div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/sell.webp" width="520" height="1126" alt="Lissora Sell screen" loading="lazy" decoding="async" />
           <figcaption>
-            <h3>Sell in two taps</h3>
-            <p>Best sellers first.</p>
+            <h3>Sell</h3>
+            <p>Tap items, set quantities, and ring up in seconds.</p>
           </figcaption>
         </figure>
-
         <figure class="shot">
-          <div class="phone">
-            <div class="scr">
-              <img
-                class="real"
-                src="assets/screens/stock.png"
-                alt="Lissora Stock screen"
-                onerror="this.remove()"
-              />
-              <div class="mi">
-                <div class="m-top">
-                  <b>Stock</b><span class="m-chip">3 low</span>
-                </div>
-                <div class="m-search">Search items</div>
-                <div class="m-row">
-                  <div class="l"><span>Rice 5kg</span><span>18 left</span></div>
-                  <div class="track-b"><i style="width: 72%"></i></div>
-                </div>
-                <div class="m-row">
-                  <div class="l"><span>Sugar 1kg</span><span>9 left</span></div>
-                  <div class="track-b"><i style="width: 38%"></i></div>
-                </div>
-                <div class="m-row">
-                  <div class="l">
-                    <span>Veg oil 1L</span><span>3 left</span>
-                  </div>
-                  <div class="track-b low"><i style="width: 12%"></i></div>
-                </div>
-                <div class="m-row">
-                  <div class="l">
-                    <span>Peak milk tin</span><span>61 left</span>
-                  </div>
-                  <div class="track-b"><i style="width: 90%"></i></div>
-                </div>
-                <div class="m-row">
-                  <div class="l">
-                    <span>Table water</span><span>120 left</span>
-                  </div>
-                  <div class="track-b"><i style="width: 100%"></i></div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/checkout-cash.webp" width="520" height="1126" alt="Lissora Checkout: cash screen" loading="lazy" decoding="async" />
           <figcaption>
-            <h3>Stock you can trust</h3>
-            <p>Low items stand out.</p>
+            <h3>Checkout: cash</h3>
+            <p>Full, part or on-credit payments in one screen.</p>
           </figcaption>
         </figure>
-
         <figure class="shot">
-          <div class="phone">
-            <div class="scr">
-              <img
-                class="real"
-                src="assets/screens/invoice.png"
-                alt="Lissora invoice"
-                onerror="this.remove()"
-              />
-              <div class="mi">
-                <div class="m-top">
-                  <b>Invoice</b><span class="m-chip">Paid · Cash</span>
-                </div>
-                <div class="rc">
-                  <div class="hd">
-                    <img src="assets/lissora-symbol.png" alt="" />Mama Joy
-                    Provisions
-                  </div>
-                  <div class="ln">
-                    <span>INV-0142</span><span>29 Nov 2026</span>
-                  </div>
-                  <div class="ln">
-                    <span>Rice 5kg × 2</span><span>₦15,600</span>
-                  </div>
-                  <div class="ln">
-                    <span>Peak milk × 3</span><span>₦5,550</span>
-                  </div>
-                  <div class="ln">
-                    <span>Table water × 4</span><span>₦1,200</span>
-                  </div>
-                  <div class="tt"><span>Total</span><span>₦22,350</span></div>
-                </div>
-                <div class="m-btns">
-                  <span class="a">Share</span><span class="b">Print</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/checkout-transfer.webp" width="520" height="1126" alt="Lissora Checkout: transfer screen" loading="lazy" decoding="async" />
           <figcaption>
-            <h3>Invoices with your brand</h3>
-            <p>Share or print in seconds.</p>
+            <h3>Checkout: transfer</h3>
+            <p>Record transfers and attach the customer.</p>
           </figcaption>
         </figure>
-
         <figure class="shot">
-          <div class="phone">
-            <div class="scr">
-              <img
-                class="real"
-                src="assets/screens/debts.png"
-                alt="Lissora Debts screen"
-                onerror="this.remove()"
-              />
-              <div class="mi">
-                <div class="m-top"><b>Debts</b></div>
-                <div class="m-sum">
-                  <small>Owed to you</small><b>₦48,500</b>
-                </div>
-                <div class="debt">
-                  <span class="av" style="background: #ddf5e6; color: #0b6b45"
-                    >AM</span
-                  >
-                  <div>Aisha M.<small>Due 3 Dec</small></div>
-                  <b>₦12,000</b>
-                </div>
-                <div class="debt">
-                  <span class="av" style="background: #fff1cc; color: #9a5b00"
-                    >KB</span
-                  >
-                  <div>Kabiru B.<small>Due 8 Dec</small></div>
-                  <b>₦6,500</b>
-                </div>
-                <div class="debt">
-                  <span class="av" style="background: #dce8fd; color: #1e40af"
-                    >SA</span
-                  >
-                  <div>Sadiya A.<small>Due 15 Dec</small></div>
-                  <b>₦18,000</b>
-                </div>
-                <div class="debt">
-                  <span class="av" style="background: #fce1ee; color: #9d174d"
-                    >IY</span
-                  >
-                  <div>Ibrahim Y.<small>Due 20 Dec</small></div>
-                  <b>₦12,000</b>
-                </div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/invoice.webp" width="520" height="1126" alt="Lissora Invoice screen" loading="lazy" decoding="async" />
           <figcaption>
-            <h3>Debts, tracked</h3>
-            <p>Who owes what, and when.</p>
+            <h3>Invoice</h3>
+            <p>A clean receipt with QR code, ready to print or share.</p>
           </figcaption>
         </figure>
-
         <figure class="shot">
-          <div class="phone">
-            <div class="scr">
-              <img
-                class="real"
-                src="assets/screens/history.png"
-                alt="Lissora Sales history"
-                onerror="this.remove()"
-              />
-              <div class="mi">
-                <div class="m-top"><b>Sales history</b></div>
-                <div class="m-chips">
-                  <span>Today</span><span>Week</span
-                  ><span class="on">12–20 Nov</span>
-                </div>
-                <div class="m-sum"><small>42 sales</small><b>₦186,400</b></div>
-                <div class="m-sale">
-                  <div><b>INV-0138</b><small>Cash · 4:12 pm</small></div>
-                  <b>₦4,350</b>
-                </div>
-                <div class="m-sale">
-                  <div><b>INV-0137</b><small>Transfer · 3:40 pm</small></div>
-                  <b>₦12,800</b>
-                </div>
-                <div class="m-sale">
-                  <div><b>INV-0136</b><small>Cash · 2:05 pm</small></div>
-                  <b>₦2,100</b>
-                </div>
-                <div class="m-sale">
-                  <div><b>INV-0135</b><small>POS · 1:30 pm</small></div>
-                  <b>₦9,600</b>
-                </div>
-                <div class="m-sale">
-                  <div><b>INV-0134</b><small>Cash · 12:48 pm</small></div>
-                  <b>₦1,500</b>
-                </div>
-              </div>
-            </div>
-          </div>
+          <img src="assets/screens/sales-history.webp" width="520" height="1126" alt="Lissora Sales history screen" loading="lazy" decoding="async" />
           <figcaption>
-            <h3>Find any sale by date</h3>
-            <p>Pick your own date range.</p>
+            <h3>Sales history</h3>
+            <p>Every sale, with paid and part-paid status.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/filter-sales.webp" width="520" height="1126" alt="Lissora Filter sales screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Filter sales</h3>
+            <p>Narrow by date, payment, cashier or amount.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="rail panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0" aria-label="Stock and debts screenshots" hidden>
+        <figure class="shot">
+          <img src="assets/screens/debts.webp" width="520" height="1126" alt="Lissora Debts screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Debts</h3>
+            <p>See who owes you and how much, at a glance.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/new-debt.webp" width="520" height="1126" alt="Lissora New debt screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>New debt</h3>
+            <p>Log what a customer owes in a few taps.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/debt-payment.webp" width="520" height="1126" alt="Lissora Debt payment screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Debt payment</h3>
+            <p>Record part-payments or remind on WhatsApp.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/stock-live-tracking.webp" width="520" height="1126" alt="Lissora Live stock tracking screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Live stock tracking</h3>
+            <p>Low and out-of-stock items show up early.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/new-product.webp" width="520" height="1126" alt="Lissora New product screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>New product</h3>
+            <p>Add an item with price and stock alert level.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/stock-activity.webp" width="520" height="1126" alt="Lissora Stock activity screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Stock activity</h3>
+            <p>Who added or edited what, and when.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="rail panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" tabindex="0" aria-label="Set up and manage screenshots" hidden>
+        <figure class="shot">
+          <img src="assets/screens/more-menu.webp" width="520" height="1126" alt="Lissora More menu screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>More menu</h3>
+            <p>Reports, printing, cashiers and business profile.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/invoice-designer-settings.webp" width="520" height="1126" alt="Lissora Invoice designer screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Invoice designer</h3>
+            <p>Choose layout, colour, title and footer note.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/invoice-designer-preview.webp" width="520" height="1126" alt="Lissora Live preview screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Live preview</h3>
+            <p>See your invoice change as you design it.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/printer-setup.webp" width="520" height="1126" alt="Lissora Printer setup screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Printer setup</h3>
+            <p>Connect a Bluetooth thermal printer.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/printer-rawbt.webp" width="520" height="1126" alt="Lissora Other printers screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Other printers</h3>
+            <p>USB or Wi-Fi printing through RawBT.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/new-cashier.webp" width="520" height="1126" alt="Lissora New cashier screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>New cashier</h3>
+            <p>Give staff their own login and privileges.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/account-language.webp" width="520" height="1126" alt="Lissora Account and language screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Account and language</h3>
+            <p>English, Hausa, Yorùbá, Igbo and Pidgin.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/setup-business.webp" width="520" height="1126" alt="Lissora Set up your business screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Set up your business</h3>
+            <p>Name, logo, address and currency.</p>
+          </figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screens/login.webp" width="520" height="1126" alt="Lissora Sign in screen" loading="lazy" decoding="async" />
+          <figcaption>
+            <h3>Sign in</h3>
+            <p>Owners and cashiers log in on their own.</p>
           </figcaption>
         </figure>
       </div>
@@ -2307,8 +2006,27 @@
         { passive: true },
       );
 
-      // ---- screenshot rail arrows
-      const rail = document.getElementById("rail");
+      // ---- screenshot tabs + rail arrows
+      const tabBtns = [...document.querySelectorAll(".tab")];
+      const panels = [...document.querySelectorAll(".panel")];
+      let rail = panels[0];
+      const showTab = (id) => {
+        tabBtns.forEach((b) => {
+          const on = b.dataset.p === id;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-selected", on);
+        });
+        panels.forEach((p) => {
+          const on = p.id === "panel-" + id;
+          p.hidden = !on;
+          p.classList.toggle("on", on);
+          if (on) {
+            rail = p;
+            p.scrollLeft = 0;
+          }
+        });
+      };
+      tabBtns.forEach((b) => (b.onclick = () => showTab(b.dataset.p)));
       const step = () => 264 * (innerWidth < 700 ? 1 : 2);
       document.getElementById("prev").onclick = () =>
         rail.scrollBy({ left: -step(), behavior: "smooth" });

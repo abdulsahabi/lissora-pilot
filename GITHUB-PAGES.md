@@ -94,3 +94,9 @@ After it is live:
 4. In Analytics, Realtime should show your own visit within a minute.
 
 Update the `lastmod` dates in `sitemap.xml` whenever you change a page.
+
+## Brand files (design refresh)
+
+- `assets/brand.css`: shared colour, radius, shadow and font tokens (every page loads it)
+- `assets/site.css`: refinements for the home page
+- `brand.html`: brand guidelines page (not indexed by Google; open it at `/brand.html`)
