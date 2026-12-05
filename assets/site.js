@@ -61,6 +61,9 @@
       <img src="assets/screens/${esc(s.f)}.webp" width="720" height="1561" alt="Lissora ${esc(s.t)} screen" loading="lazy" decoding="async">
       <figcaption><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></figcaption></figure>`).join(""); rail.scrollLeft = 0; };
     chips($("#screen-chips"), D.screens.map((s) => s.g), draw); draw("All");
+    const box = document.createElement("dialog"); box.className = "zoom"; box.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="">'; document.body.append(box);
+    box.onclick = () => box.close();
+    rail.addEventListener("click", (e) => { const i = e.target.closest("img"); if (!i) return; $("img", box).src = i.src.replace("/screens/", "/screens/large/"); $("img", box).alt = i.alt; box.showModal(); });
     const step = () => 254 * (innerWidth < 700 ? 1 : 2);
     $("#prev").onclick = () => rail.scrollBy({ left: -step(), behavior: "smooth" });
     $("#next").onclick = () => rail.scrollBy({ left: step(), behavior: "smooth" });
