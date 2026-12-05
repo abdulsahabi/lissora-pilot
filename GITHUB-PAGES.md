@@ -25,10 +25,10 @@ The permanent link is:
 
 ## 4. Edit `index.html`
 
-Near the bottom, fill in `CONFIG`:
+Open `assets/site-data.js` and fill in `config`:
 
 - `apkUrl`: the link above with your real username and repo name
-- `version`: the app version
+- `version`: the app version (in `assets/site-data.js` now)
 - `formEndpoint`: (best) create a free form at formspree.io, paste its address. Feedback then arrives in your email.
 - `whatsapp` or `email`: used only if `formEndpoint` is empty
 
@@ -39,7 +39,18 @@ After about a minute the site is live at `https://YOUR-USERNAME.github.io/lissor
 
 ## 6. Updating the app later
 
-Publish a new Release with a new `lissora.apk` and change `version` in `index.html`. The download link never changes.
+All site content now lives in `assets/site-data.js`. To ship an update:
+
+1. Publish the new Release on GitHub with the new `lissora.apk`.
+2. In `assets/site-data.js`, paste a new entry at the TOP of `releases` (template is in the file), and set `config.version` to match.
+3. Add a line to `features` for each new feature, and a line to `screens` for new screenshots (save the .webp in `assets/screens/`).
+4. Update `softwareVersion` in the JSON-LD block of `index.html` and the `lastmod` in `sitemap.xml`.
+
+The home page, release table and `releases.html` redraw from that data. No layout work needed.
+
+Old notes (still valid for the first release):
+
+Publish a new Release with a new `lissora.apk`. The download link never changes.
 
 ## Before you share the link
 
@@ -94,9 +105,3 @@ After it is live:
 4. In Analytics, Realtime should show your own visit within a minute.
 
 Update the `lastmod` dates in `sitemap.xml` whenever you change a page.
-
-## Brand files (design refresh)
-
-- `assets/brand.css`: shared colour, radius, shadow and font tokens (every page loads it)
-- `assets/site.css`: refinements for the home page
-- `brand.html`: brand guidelines page (not indexed by Google; open it at `/brand.html`)
